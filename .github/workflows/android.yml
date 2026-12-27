@@ -96,7 +96,9 @@ jobs:
         working-directory: android/src/android
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
-          ./gradlew :app:assembleDebug --console=plain --no-daemon
+          # gradlew is committed 100644 upstream; `bash gradlew` works with or without
+          # the exec bit, so the step never dies on a permission error.
+          bash gradlew :app:assembleDebug --console=plain --no-daemon
 
       # Our unit tests (dev.dontcare.*: the guards, the hub client, the sandbox paths, the
       # strings' parity), plus the upstream provider and sandbox tests, the two OpenMinis packages
@@ -106,7 +108,7 @@ jobs:
         working-directory: android/src/android
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
-          ./gradlew :app:testDebugUnitTest --tests 'dev.dontcare.*' \
+          bash gradlew :app:testDebugUnitTest --tests 'dev.dontcare.*' \
             --tests 'com.openminis.app.provider.*' --tests 'com.openminis.app.sandbox.*' \
             --console=plain --no-daemon
 
@@ -116,7 +118,7 @@ jobs:
         working-directory: android/src/android
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
-          ./gradlew :app:compileDebugAndroidTestKotlin --console=plain --no-daemon
+          bash gradlew :app:compileDebugAndroidTestKotlin --console=plain --no-daemon
 
       - name: Badging
         run: |

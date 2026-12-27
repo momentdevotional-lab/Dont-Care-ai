@@ -90,7 +90,7 @@ jobs:
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --console=plain --no-daemon
+          bash gradlew :app:assembleDebug --console=plain --no-daemon
 
       - name: Verify APK info
         run: |
