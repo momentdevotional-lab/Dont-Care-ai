@@ -7,7 +7,6 @@
     <string name="nm_about_upstream">На основе OpenMinis 1.13</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · изменено с 2026-09-24 · исходный код на GitHub</string>
     <string name="nm_about_trademark">Не связано с Meta</string>
-    <string name="nm_about_trademark_detail">Muse является товарным знаком Meta Platforms, Inc. nanoMuse является независимым проектом свободного ПО.</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">Ваш агент. Нажмите, чтобы сменить имя, значок или стиль.</string>
@@ -47,7 +46,6 @@
 
     <!-- First conversation: the scripted opening (see dev.dontcare.onboarding) -->
     <string name="nm_intro_hello">Привет, я DON\'T CARE, помощник, который живёт у вас в телефоне. Позвольте снять с вас часть забот.</string>
-    <string name="nm_intro_how_i_work">Немного о том, как я работаю:\n\n- У меня есть свой компьютер (песочница Linux и браузер,), так что я могу выполнять команды, открывать сайты и заполнять формы.\n- Я могу читать и раскладывать файлы и фото, которые вы мне подключили, и следить за напоминаниями и задачами по расписанию.\n- Настройки разрешений определяют, когда я прошу вас подтвердить действие.\n- Ваши сообщения отправляются модели, которую вы используете. Если синхронизация включена, DON\'T CARE синхронизирует разговоры между вашими устройствами. Отключить синхронизацию можно в разделе «Управление данными».</string>
     <string name="nm_intro_ask_name">Прежде чем начать, как мне к вам обращаться?</string>
 
     <!-- First conversation: the name chooser -->
@@ -413,7 +411,6 @@
     <string name="nm_setup_continue">Продолжить</string>
     <string name="nm_setup_start">Начать</string>
     <string name="nm_setup_skip_models">Пока пропустить</string>
-    <string name="nm_setup_fine_print">Ваш ключ остаётся на этом телефоне и отправляется только выбранному провайдеру.</string>
     <string name="nm_setup_learn_more">Подробнее</string>
     <string name="nm_setup_settings">Настройки</string>
 
@@ -658,7 +655,6 @@
     <string name="nm_pc_none_short">Нет</string>
     <string name="nm_pc_intro">Скажите здесь, и это сделано на вашем компьютере: команда, файл, страница в его браузере, взгляд на его экран или целая задача для тамошнего DON\'T CARE. Телефон управляет компьютером, никогда наоборот; каждое подтверждение сначала решается здесь.</string>
     <string name="nm_pc_hub_title">Простой путь: DON\'T CARE Desktop, тот же аккаунт</string>
-    <string name="nm_pc_hub_body">Установите DON\'T CARE Desktop на компьютер и войдите с аккаунтом этого телефона; он появится в Аккаунт → Устройства за несколько секунд.</string>
     <string name="nm_pc_hub_download">Скачать DON\'T CARE Desktop</string>
     <string name="nm_pc_hub_account">Аккаунт и устройства</string>
     <string name="nm_pc_section_paired">Компьютеры на этом аккаунте</string>
@@ -668,7 +664,6 @@
     <string name="nm_pc_last_seen">был в сети %1$s</string>
     <string name="nm_pc_offline">не в сети</string>
     <string name="nm_pc_online">в сети</string>
-    <string name="nm_pc_account_none">Этот телефон ещё не вошёл в DON\'T CARE; сначала войдите здесь, затем на компьютере с тем же аккаунтом.</string>
     <string name="nm_pc_account_hint">Этот телефон вошёл как %1$s; компьютер должен войти с тем же аккаунтом.</string>
     <string name="nm_pc_checking">Проверяем…</string>
     <string name="nm_pc_answering">%1$s отвечает</string>
@@ -698,12 +693,7 @@
     <string name="nm_welcome_tagline">Личный агент с открытым кодом для каждого вашего устройства.</string>
     <string name="nm_welcome_email">Войти (бесплатно)</string>
     <string name="nm_welcome_fine_print">Один аккаунт связывает ваши устройства и несёт бесплатное использование модели; ничего не списывается. Свой API-ключ можно добавить сразу после.</string>
-    <string name="nm_setup_source_title">Какая модель отвечает?</string>
-    <string name="nm_setup_source_sub">Ваш аккаунт уже даёт одну. Можно добавить и свой API-ключ и переключаться в любой момент.</string>
-    <string name="nm_setup_source_cloud">Использовать модель DON\'T CARE</string>
-    <string name="nm_setup_source_cloud_sub">DeepSeek для чата и Qwen для рук, с бесплатным лимитом на аккаунт, который оплачивает разработчик. Настраивать нечего.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian и другие OpenAI-совместимые эндпоинты. Ключ остаётся на этом телефоне.</string>
-    <string name="nm_setup_source_fine_print">Они не конкурируют: модель Cloud остаётся доступной, а каждая группа моделей выбирает свою.</string>
     <string name="nm_setup_password_title">Задайте пароль</string>
     <string name="nm_setup_password_sub">Аккаунт готов. С паролем ваши компьютеры и другие телефоны войдут сразу, не дожидаясь кода.</string>
     <string name="nm_setup_password_set">Задать пароль</string>
@@ -713,7 +703,6 @@
     <string name="nm_welcome_feat_hands">Руки: он пользуется вашим телефоном</string>
     <string name="nm_welcome_feat_hands_sub">Берёт билет на поезд, заказывает еду, ищет что-то в приложении; вы смотрите и можете остановить в любой момент</string>
     <string name="nm_welcome_feat_reach">Связь: ваши компьютеры, отсюда</string>
-    <string name="nm_welcome_feat_reach_sub">Установите DON\'T CARE Desktop на Mac, Windows или Linux, войдите с той же учётной записью и давайте ему работу с телефона</string>
     <string name="nm_welcome_notice">DON\'T CARE является некоммерческим проектом сообщества с открытым кодом, бесплатным навсегда. Модель идёт с бесплатным лимитом, который оплачивает разработчик; дальше нужен ваш собственный ключ. Ничего не продаётся; что хранит релей, написано в политике конфиденциальности, а Настройки → Управление данными в ваших руках.</string>
     <string name="nm_welcome_hands_title">Разрешите ему пользоваться телефоном</string>
     <string name="nm_welcome_hands_sub">С двумя разрешениями он может открывать приложения, нажимать и печатать за вас. Капсула с каждым шагом и кнопкой «Стоп» остаётся на экране; входы, пароли и коды всегда за вами.</string>
@@ -721,8 +710,6 @@
     <string name="nm_welcome_skip">Пока пропустить</string>
     <string name="nm_welcome_hands_fine_print">Всё остальное работает и без них. Они находятся в Настройки → Руки, когда понадобятся.</string>
     <string name="nm_welcome_meet_fine_print">Перед всем, что нельзя отменить (удалить, отправить, заплатить,) он останавливается и сначала спрашивает вас.</string>
-    <string name="nm_cloud_signin_title">Начните с DON\'T CARE</string>
-    <string name="nm_cloud_signin_subtitle">Код на телефон или почту, или ваш пароль, когда вы его зададите.</string>
     <string name="nm_cloud_mode_code">По коду</string>
     <string name="nm_cloud_mode_password">По паролю</string>
     <string name="nm_cloud_password">Пароль</string>
@@ -746,7 +733,6 @@
     <string name="nm_cloud_server_https">Для сервера вне вашей собственной сети используйте https. Для частного адреса (10.x, 192.168.x, 172.16-31.x, localhost, имя .local или .ts.net) подойдёт и http.</string>
     <string name="nm_lan_only_https">Незашифрованный http:// работает только для адресов в вашей собственной сети (10.x, 172.16-31.x, 192.168.x, имена .local); для %1$s используйте https://.</string>
     <string name="nm_cloud_server_unreachable">По адресу %1$s релей не ответил. Проверьте адрес и что релей запущен.</string>
-    <string name="nm_cloud_server_default">Вернуться к DON\'T CARE</string>
     <string name="nm_cloud_server_row">Сервер</string>
     <string name="nm_cloud_server_change">Сменить</string>
     <string name="nm_cloud_server_change_confirm">Ключ этого телефона принадлежит текущему серверу. Сначала выйдите здесь, затем войдите на другой сервер с экрана входа.</string>
@@ -755,7 +741,6 @@
     <string name="nm_cloud_sms_region">Коды по SMS приходят только на номера материкового Китая. Используйте вместо этого адрес электронной почты.</string>
     <string name="nm_cloud_fine_print">Релей хранит идентификатор аккаунта, замаскированный идентификатор, счётчики использования, а также имя и образ вашего агента; что ещё хранится и что вы можете отключить, описано в политике конфиденциальности.</string>
     <string name="nm_cloud_not_signed_in">Вход не выполнен</string>
-    <string name="nm_cloud_not_signed_in_sub">Войдите по номеру телефона или e-mail, чтобы получить бесплатный лимит. Ваши собственные провайдеры остаются как есть.</string>
     <string name="nm_cloud_sign_in">Войти</string>
     <string name="nm_cloud_channel_phone">Номер телефона</string>
     <string name="nm_cloud_channel_email">E-mail</string>
@@ -767,13 +752,9 @@
     <string name="nm_cloud_used_today_open">Сегодня %1$s</string>
     <string name="nm_cloud_refresh">Обновить баланс</string>
     <string name="nm_cloud_refreshing">Обновляем…</string>
-    <string name="nm_cloud_how_it_works">DON\'T CARE в этом приложении обычный провайдер: его модели перечислены в Провайдерах, и их можно смешивать с вашими в группе моделей.</string>
     <string name="nm_cloud_open_provider">Настройки провайдера</string>
     <string name="nm_cloud_sign_out">Выйти</string>
-    <string name="nm_cloud_sign_out_sub">Ключ этого телефона отзывается, провайдер Cloud удаляется; лимит остаётся на вашем аккаунте.</string>
-    <string name="nm_cloud_sign_out_confirm">Провайдер DON\'T CARE и его модели будут удалены с этого телефона.</string>
     <string name="nm_cloud_row_remaining">Осталось %1$s</string>
-    <string name="nm_cloud_row_sign_in">Войти</string>
     <string name="nm_cloud_err_bad_identifier">Это не похоже на адрес электронной почты.</string>
     <string name="nm_cloud_err_code_wrong">Неверный код.</string>
     <string name="nm_cloud_err_code_expired">Срок действия кода истёк; отправьте новый.</string>
@@ -785,11 +766,7 @@
     <string name="nm_cloud_err_account_deleted">Этот аккаунт удалён. Войдите снова, чтобы начать новый.</string>
     <string name="nm_cloud_err_out_of_tokens">Лимит исчерпан.</string>
     <string name="nm_cloud_err_daily_cap">Дневная квота токенов исчерпана; она вернётся завтра.</string>
-    <string name="nm_cloud_err_allowance">Бесплатный лимит исчерпан. Пригласите друга (+¥%1$s каждому из вас) или добавьте свой ключ в Настройки → Провайдеры; быстрее всего через Alibaba Cloud Bailian.</string>
-    <string name="nm_cloud_err_allowance_abroad">Бесплатный лимит исчерпан. Пригласите друга (+¥%1$s каждому из вас) или добавьте свой ключ в Настройки → Провайдеры; быстрее всего через OpenRouter: один аккаунт, один ключ, оплата по факту.</string>
-    <string name="nm_cloud_warn_line">Бесплатный лимит почти исчерпан: осталось ¥%1$s из ¥%2$s. Пригласите друга (+¥%3$s каждому из вас) или добавьте свой ключ, и то и другое в разделе «Аккаунт».</string>
     <string name="nm_cloud_err_rate_limited">Слишком много запросов сразу. Минуту, пожалуйста.</string>
-    <string name="nm_cloud_err_unreachable">Не удалось связаться с DON\'T CARE. Проверьте соединение.</string>
     <string name="nm_cloud_err_generic">Что-то пошло не так.</string>
     <string name="nm_cloud_err_bad_credentials">Неверный e-mail или пароль.</string>
     <string name="nm_cloud_err_no_password">У этого аккаунта ещё нет пароля. Войдите по коду, затем задайте его в разделе «Аккаунт».</string>
@@ -805,10 +782,6 @@
     <string name="nm_cloud_err_content_rejected">Проверка содержимого у поставщика модели отклонила этот запрос. Попробуйте другие слова, а если это повторяется, начните новый чат: слова, к которым есть претензии, могут быть раньше в разговоре.</string>
     <string name="nm_cloud_err_provider_busy">Провайдер модели сейчас перегружен. Повторите через минуту.</string>
     <string name="nm_cloud_err_provider_busy_wait">Провайдер модели сейчас перегружен. Повторите через %1$s.</string>
-    <string name="nm_cloud_err_model_not_offered">DON\'T CARE больше не предлагает эту модель. Выберите другую в Настройки → DON\'T CARE.</string>
-    <string name="nm_cloud_err_relay_down">DON\'T CARE не ответил. Повторите через минуту.</string>
-    <string name="nm_cloud_err_allowance_paused">Бесплатный лимит на этом релее пока приостановлен, не исчерпан. Добавьте свой ключ или войдите с подпиской, за которую уже платите, в Настройки → DON\'T CARE. Ваш вход, ваши устройства и остаток сохраняются как есть.</string>
-    <string name="nm_cloud_err_service_paused">DON\'T CARE пока приостановлен оператором; ваш вход и данные сохранены. Повторите позже.</string>
     <string name="nm_cloud_err_sync_paused">Синхронизация разговоров на этом релее пока приостановлена; сохранённое остаётся, а устройства работают каждое само по себе.</string>
     <string name="nm_cloud_err_hub_paused">Связь между устройствами на этом релее пока приостановлена; каждое устройство работает само по себе.</string>
     <string name="nm_refusal_relay_says">Релей сообщает: %1$s</string>
@@ -895,7 +868,6 @@
     <string name="nm_data_title">Управление данными</string>
     <string name="nm_data_improve">Помогать улучшать ИИ-модели DON\'T CARE</string>
     <string name="nm_data_why">Пока это включено, текст этих чатов (что вы написали, что ответила модель и какие инструменты она решила вызвать) попадает и в обучающий набор для собственной открытой модели сообщества: без вашей памяти и SOUL (системного промпта), без того, что вернули инструменты, без картинок и без того, кто вы. Выключено: больше ничего не добавляется; сама запись остаётся, пока вы её не удалите. Реплики с вашим собственным ключом есть в записи, но никогда в обучающем наборе.</string>
-    <string name="nm_data_record_why">DON\'T CARE хранит каждую реплику ваших чатов с его моделями целиком как запись вашего аккаунта: что ушло модели, что она ответила, инструменты и что они вернули, картинки как файлы. Начиная с приложения 1.0.7 туда попадают и реплики, отвеченные с вашим собственным ключом. Это ваши данные: читать их могут только ваши устройства и тот, кто держит релей.</string>
     <string name="nm_data_record_held">В записи %1$d реплик этого аккаунта (%2$d с вашими собственными ключами), картинок: %3$d.</string>
     <string name="nm_data_record_empty">В записи пока ничего нет от этого аккаунта.</string>
     <string name="nm_data_record_keep_days">Этот релей хранит реплику %1$d дн.</string>
@@ -909,7 +881,6 @@
     <string name="nm_data_delete_sub">Удаляет запись чатов этого аккаунта и каждую сохранённую от него обучающую реплику, включён переключатель сейчас или нет. Выключение переключателя оставляет сохранённое, пока вы не удалите его здесь.</string>
     <string name="nm_data_delete_confirm">Запись ваших чатов и сохранённые обучающие реплики удаляются с сервера. Это нельзя отменить.</string>
     <string name="nm_data_deleted">Удалено: реплик записи %1$d, файлов %2$d, обучающих реплик %3$d.</string>
-    <string name="nm_data_sign_in">Войдите в DON\'T CARE, чтобы этим пользоваться.</string>
     <string name="nm_data_privacy">Политика конфиденциальности</string>
     <string name="nm_data_status_on">Вкл.</string>
     <string name="nm_data_status_off">Выкл.</string>
@@ -997,7 +968,6 @@
     <string name="nm_hub_channel">Сообщения от ваших устройств</string>
     <string name="nm_hub_service_channel">Связь с вашими устройствами</string>
     <string name="nm_hub_service_title">DON\'T CARE · доступен с ваших устройств</string>
-    <string name="nm_hub_service_connecting">Подключаемся к DON\'T CARE…</string>
     <string name="nm_hub_service_alone">Других устройств в сети сейчас нет</string>
     <plurals name="nm_hub_service_devices">
         <item quantity="one">%d устройство в сети</item>
@@ -1102,13 +1072,10 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">Синхронизировать разговоры между моими устройствами</string>
-    <string name="nm_sync_caption">Текст ваших чатов хранится в DON\'T CARE, чтобы каждое устройство показывало одни и те же разговоры. Файлы и изображения остаются на устройстве, где были созданы.</string>
     <string name="nm_sync_sign_in">Войдите, чтобы синхронизировать</string>
     <string name="nm_sync_on_toast">Включено. Разговоры этого телефона отправляются.</string>
     <string name="nm_sync_off_toast">Выключено. Сохранённое удалено.</string>
     <string name="nm_sync_delete">Удалить синхронизированные разговоры</string>
-    <string name="nm_sync_delete_sub">Удаляет текст ваших разговоров из DON\'T CARE. Каждое устройство оставляет то, что у него уже есть; синхронизация остаётся включённой.</string>
-    <string name="nm_sync_delete_confirm">Разговоры, хранящиеся в DON\'T CARE, удаляются. Чаты на ваших устройствах остаются как есть.</string>
     <string name="nm_sync_deleted">Синхронизированные разговоры удалены.</string>
     <string name="nm_sync_from">От %1$s</string>
     <string name="nm_sync_attachment_note">[Вложение %1$s, остаётся на устройстве, где было создано]</string>
@@ -1177,7 +1144,6 @@
     <string name="nm_ways_devices">Устройства</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Модели</string>
-    <string name="nm_models_intro">Какая модель за что отвечает. Каждая строка открывает выбор; там появляются DON\'T CARE и добавленные вами провайдеры с подходящими моделями.</string>
     <string name="nm_models_chat_title">Чат</string>
     <string name="nm_models_chat_sub">Модель, которая говорит с вами.</string>
     <string name="nm_models_hands_title">Управление экраном</string>
@@ -1189,19 +1155,12 @@
     <string name="nm_models_chat_applies">Действует для основного чата и новых чатов; побочный чат сохраняет свою модель.</string>
     <string name="nm_models_media_more">Другие параметры изображений и клипов</string>
     <string name="nm_models_media_more_sub">Ввести имя модели, посмотреть, что остановится без какой модели, или заново проверить, какие видеомодели доступны ключу.</string>
-    <string name="nm_models_cloud_switch">Использовать модели DON\'T CARE</string>
-    <string name="nm_models_cloud_on_sub">DON\'T CARE входит в источники для строк ниже; то, что выполняется на нём, списывается с вашего лимита.</string>
-    <string name="nm_models_cloud_off_sub">Выключено: на DON\'T CARE ничего не выполняется, пока вы не нажмёте \"Использовать DON\'T CARE в этот раз\". Вы остаётесь в аккаунте для синхронизации и своих устройств.</string>
-    <string name="nm_models_cloud_off_refused">Сначала добавьте собственного провайдера; с выключенным DON\'T CARE отвечать было бы нечему.</string>
     <string name="nm_chat_no_model">Сейчас ни одна модель не может ответить. Выберите одну в Настройки › Модели.</string>
-    <string name="nm_cloud_provider_no_delete">Этот провайдер и есть ваш аккаунт DON\'T CARE. Выключите его выше, чтобы не использовать его модели; чтобы выйти, откройте Настройки › DON\'T CARE.</string>
-    <string name="nm_welcome_own_key">Использовать свой ключ API</string>
     <string name="nm_useit_title">Для чего использовать</string>
     <string name="nm_useit_body_signed_out">Выберите, чем будет заниматься этот ключ.</string>
     <string name="nm_useit_use">Использовать</string>
     <string name="nm_useit_not_now">Не сейчас</string>
     <string name="nm_useit_footnote">Это можно изменить в любой момент в Настройки › Модели.</string>
-    <string name="nm_retry_on_cloud">В этот раз использовать DON\'T CARE</string>
     <string name="nm_hands_why_chat_provider">модель рук по умолчанию у вашего чат-провайдера</string>
     <string name="nm_models_auto">Автоматически</string>
     <string name="nm_models_auto_currently">Сейчас %1$s</string>
@@ -1528,16 +1487,11 @@
     <string name="nm_voice_input_button_title">Встроенная кнопка голосового ввода</string>
     <string name="nm_voice_input_button_sub">По умолчанию выключена: используйте диктовку клавиатуры для ввода голосом или включите, чтобы открыть встроенную голосовую панель</string>
     <string name="nm_psync_title">Синхронизировать API-провайдеров между устройствами</string>
-    <string name="nm_psync_caption">Адреса API, списки моделей и ключи хранятся в DON\'T CARE в зашифрованном виде (AES-256-GCM), чтобы ими могли пользоваться все ваши устройства. Локальные адреса loopback и входы через OAuth остаются на этом устройстве.</string>
     <string name="nm_psync_sign_in">Войдите, чтобы включить синхронизацию.</string>
     <string name="nm_psync_kept">Сейчас синхронизировано: %1$d.</string>
     <string name="nm_psync_on_toast">Включено. Ваши API-провайдеры синхронизируются.</string>
-    <string name="nm_psync_off_toast">Выключено. Синхронизированные API-провайдеры удалены из DON\'T CARE.</string>
-    <string name="nm_psync_off_confirm">При выключении все синхронизированные API-провайдеры немедленно удаляются из DON\'T CARE. Локальные настройки на устройствах сохраняются.</string>
     <string name="nm_psync_turn_off">Выключить</string>
     <string name="nm_psync_delete">Удалить синхронизированных API-провайдеров</string>
-    <string name="nm_psync_delete_sub">Удаляет зашифрованные копии из DON\'T CARE. Локальные настройки на устройствах сохраняются; синхронизация остаётся включённой.</string>
-    <string name="nm_psync_delete_confirm">Синхронизированные API-провайдеры и зашифрованные ключи будут удалены из DON\'T CARE. Настройки на ваших устройствах останутся без изменений.</string>
     <string name="nm_psync_deleted">Синхронизированные API-провайдеры удалены.</string>
 
     <string name="nm_data_deleted_simple">Сохранённые записи удалены.</string>

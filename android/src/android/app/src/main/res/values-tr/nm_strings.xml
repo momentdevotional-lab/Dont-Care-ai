@@ -7,7 +7,6 @@
     <string name="nm_about_upstream">OpenMinis 1.13 tabanlı</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · 2026-09-24’ten beri değiştirildi · kaynak GitHub’da</string>
     <string name="nm_about_trademark">Meta ile bağlantılı değildir</string>
-    <string name="nm_about_trademark_detail">Muse, Meta Platforms, Inc.’in tescilli markasıdır. nanoMuse bağımsız bir özgür yazılım projesidir.</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">Ajanın. Adını, simgesini veya tarzını değiştirmek için dokun.</string>
@@ -43,7 +42,6 @@
 
     <!-- First conversation: the scripted opening (see dev.dontcare.onboarding) -->
     <string name="nm_intro_hello">Merhaba, ben DON\'T CARE, telefonunda yaşayan asistan. Birkaç işi üzerinden alayım.</string>
-    <string name="nm_intro_how_i_work">Nasıl çalıştığım hakkında birkaç söz:\n\n- Kendi bilgisayarım var (bir Linux sandbox’ı ve bir tarayıcı), yani komut çalıştırabilir, web sitelerini açabilir ve formları doldurabilirim.\n- Benim için bağladığın dosyaları ve fotoğrafları okuyup düzenleyebilir, hatırlatıcılarla ve zamanlanmış görevlerle ilgilenebilirim.\n- Ne zaman onayını isteyeceğimi izin ayarların belirler.\n- Mesajların kullandığın modele gönderilir. Eşitleme açıksa DON\'T CARE konuşmalarını cihazların arasında eşitler. Eşitlemeyi “Veri denetimleri” bölümünden kapatabilirsin.</string>
     <string name="nm_intro_ask_name">Başlamadan önce, sana nasıl hitap edeyim?</string>
 
     <!-- First conversation: the name chooser -->
@@ -407,7 +405,6 @@
     <string name="nm_setup_continue">Devam et</string>
     <string name="nm_setup_start">Başla</string>
     <string name="nm_setup_skip_models">Şimdilik atla</string>
-    <string name="nm_setup_fine_print">Anahtarın bu telefonda kalır ve yalnızca seçtiğin sağlayıcıya gönderilir.</string>
     <string name="nm_setup_learn_more">Daha fazla bilgi</string>
     <string name="nm_setup_settings">Ayarlar</string>
 
@@ -652,7 +649,6 @@
     <string name="nm_pc_none_short">Yok</string>
     <string name="nm_pc_intro">Burada söyle, bilgisayarında yapılsın: bir komut, bir dosya, tarayıcısında bir sayfa, ekranına bir bakış ya da oradaki DON\'T CARE için bütün bir görev. Telefon bilgisayarı yönetir, asla tersi değil; her onay önce burada verilir.</string>
     <string name="nm_pc_hub_title">Kolay yol: DON\'T CARE Desktop, aynı hesap</string>
-    <string name="nm_pc_hub_body">Bilgisayara DON\'T CARE Desktop’ı kur ve bu telefonun hesabıyla oturum aç; saniyeler içinde Hesap → Cihazlar altında görünür.</string>
     <string name="nm_pc_hub_download">DON\'T CARE Desktop’ı edin</string>
     <string name="nm_pc_hub_account">Hesap ve cihazlar</string>
     <string name="nm_pc_section_paired">Bu hesaptaki bilgisayarlar</string>
@@ -662,7 +658,6 @@
     <string name="nm_pc_last_seen">son görülme %1$s</string>
     <string name="nm_pc_offline">çevrimdışı</string>
     <string name="nm_pc_online">çevrimiçi</string>
-    <string name="nm_pc_account_none">Bu telefon henüz DON\'T CARE’da oturum açmadı; önce burada, sonra aynı hesapla bilgisayarda oturum aç.</string>
     <string name="nm_pc_account_hint">Bu telefon %1$s olarak oturum açmış; bilgisayar aynı hesapla oturum açmalı.</string>
     <string name="nm_pc_checking">Denetleniyor…</string>
     <string name="nm_pc_answering">%1$s yanıt veriyor</string>
@@ -692,12 +687,7 @@
     <string name="nm_welcome_tagline">Sahip olduğun her cihaz için açık kaynaklı bir kişisel ajan.</string>
     <string name="nm_welcome_email">Oturum aç (ücretsiz)</string>
     <string name="nm_welcome_fine_print">Tek hesap cihazlarını bir arada tutar ve ücretsiz model kullanımını taşır; hiçbir ücret alınmaz. Kendi API anahtarını hemen ardından ekleyebilirsin.</string>
-    <string name="nm_setup_source_title">Hangi model yanıtlasın?</string>
-    <string name="nm_setup_source_sub">Hesabın zaten bir tane getiriyor. Kendi API anahtarını da ekleyebilir ve istediğin zaman geçiş yapabilirsin.</string>
-    <string name="nm_setup_source_cloud">DON\'T CARE modelini kullan</string>
-    <string name="nm_setup_source_cloud_sub">Sohbet için DeepSeek, eller için Qwen; hesap başına geliştiricinin ödediği ücretsiz bir kotayla. Yapılandırılacak bir şey yok.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian ve diğer OpenAI uyumlu uç noktalar. Anahtar bu telefonda kalır.</string>
-    <string name="nm_setup_source_fine_print">İkisi birbirine engel değil: Cloud modeli kullanılabilir kalır ve her model grubu kendi modelini seçer.</string>
     <string name="nm_setup_password_title">Bir parola belirle</string>
     <string name="nm_setup_password_sub">Hesabın açıldı. Parolayla bilgisayarların ve diğer telefonların kod beklemeden hemen oturum açar.</string>
     <string name="nm_setup_password_set">Parolayı belirle</string>
@@ -707,7 +697,6 @@
     <string name="nm_welcome_feat_hands">Eller: telefonunu kullanır</string>
     <string name="nm_welcome_feat_hands_sub">Treni ayırtır, yemeği sipariş eder, bir uygulamada bir şeye bakar; sen izlersin ve istediğin an durdurabilirsin</string>
     <string name="nm_welcome_feat_reach">Erişim: bilgisayarların, buradan</string>
-    <string name="nm_welcome_feat_reach_sub">Bir Mac, Windows ya da Linux makinesine DON\'T CARE Desktop kur, aynı hesapla oturum aç ve ona telefondan iş ver</string>
     <string name="nm_welcome_notice">DON\'T CARE kâr amacı gütmeyen, açık kaynaklı bir topluluk projesidir: ücretsiz, sonsuza kadar. Model, geliştiricinin ödediği ücretsiz bir kotayla gelir; sonrasında kendi anahtarın. Hiçbir şey satılmaz; relay’in neyi tuttuğu gizlilik politikasında yazar ve Ayarlar → Veri denetimleri senindir.</string>
     <string name="nm_welcome_hands_title">Telefonunu kullanmasına izin ver</string>
     <string name="nm_welcome_hands_sub">İki izinle senin için uygulama açabilir, dokunabilir ve yazabilir. Her adımı ve bir Durdur düğmesini gösteren bir kapsül ekranda kalır; oturum açma, parolalar ve kodlar her zaman sana aittir.</string>
@@ -715,8 +704,6 @@
     <string name="nm_welcome_skip">Şimdilik atla</string>
     <string name="nm_welcome_hands_fine_print">Geri kalan her şey bunlar olmadan da çalışır. İstediğinde Ayarlar → Eller altındalar.</string>
     <string name="nm_welcome_meet_fine_print">Geri alamayacağı her şeyden önce (silme, gönderme, ödeme) durur ve önce sana sorar.</string>
-    <string name="nm_cloud_signin_title">DON\'T CARE ile başla</string>
-    <string name="nm_cloud_signin_subtitle">Telefonuna ya da e-postana bir kod, ya da belirlediysen parolan.</string>
     <string name="nm_cloud_mode_code">Kodla</string>
     <string name="nm_cloud_mode_password">Parolayla</string>
     <string name="nm_cloud_password">Parola</string>
@@ -740,7 +727,6 @@
     <string name="nm_cloud_server_https">Kendi ağının dışındaki bir sunucu için https kullan. Özel bir adres (10.x, 192.168.x, 172.16-31.x, localhost, bir .local ya da .ts.net adı) için http yeterli.</string>
     <string name="nm_lan_only_https">Şifresiz http:// yalnızca kendi ağındaki adreslerde çalışır (10.x, 172.16-31.x, 192.168.x, .local adları); %1$s için https:// kullan.</string>
     <string name="nm_cloud_server_unreachable">%1$s adresinde yanıt veren bir relay yok. Adresi ve relay’in çalıştığını kontrol et.</string>
-    <string name="nm_cloud_server_default">DON\'T CARE’a dön</string>
     <string name="nm_cloud_server_row">Sunucu</string>
     <string name="nm_cloud_server_change">Değiştir</string>
     <string name="nm_cloud_server_change_confirm">Bu telefonun anahtarı şu anki sunucuya ait. Önce burada oturumu kapat, sonra giriş ekranından diğer sunucuya giriş yap.</string>
@@ -749,7 +735,6 @@
     <string name="nm_cloud_sms_region">SMS kodları yalnızca Çin anakarası numaralarına ulaşır. Bunun yerine bir e-posta adresi kullan.</string>
     <string name="nm_cloud_fine_print">Relay bir hesap kimliği, maskelenmiş bir tanımlayıcı, kullanım sayıları ve ajanının adıyla görünümünü tutar; başka neyi tuttuğu ve neyi kapatabileceğin gizlilik politikasında yazar.</string>
     <string name="nm_cloud_not_signed_in">Oturum açılmadı</string>
-    <string name="nm_cloud_not_signed_in_sub">Ücretsiz bir kota için telefon numarası ya da e-postayla oturum aç. Kendi sağlayıcıların olduğu gibi kalır.</string>
     <string name="nm_cloud_sign_in">Oturum aç</string>
     <string name="nm_cloud_channel_phone">Telefon numarası</string>
     <string name="nm_cloud_channel_email">E-posta</string>
@@ -761,13 +746,9 @@
     <string name="nm_cloud_used_today_open">Bugün %1$s</string>
     <string name="nm_cloud_refresh">Bakiyeyi yenile</string>
     <string name="nm_cloud_refreshing">Yenileniyor…</string>
-    <string name="nm_cloud_how_it_works">DON\'T CARE bu uygulamada sıradan bir sağlayıcıdır: modelleri Sağlayıcılar altında listelenir ve bir model grubunda seninkilerle karıştırılabilir.</string>
     <string name="nm_cloud_open_provider">Sağlayıcı ayarları</string>
     <string name="nm_cloud_sign_out">Oturumu kapat</string>
-    <string name="nm_cloud_sign_out_sub">Bu telefonun anahtarı iptal edilir ve Cloud sağlayıcısı kaldırılır; kota hesabında kalır.</string>
-    <string name="nm_cloud_sign_out_confirm">DON\'T CARE sağlayıcısı ve modelleri bu telefondan kaldırılacak.</string>
     <string name="nm_cloud_row_remaining">%1$s kaldı</string>
-    <string name="nm_cloud_row_sign_in">Oturum aç</string>
     <string name="nm_cloud_err_bad_identifier">Bu bir e-posta adresine benzemiyor.</string>
     <string name="nm_cloud_err_code_wrong">Kod yanlış.</string>
     <string name="nm_cloud_err_code_expired">Bu kodun süresi doldu; yenisini gönder.</string>
@@ -779,11 +760,7 @@
     <string name="nm_cloud_err_account_deleted">Bu hesap silindi. Yeni bir hesap başlatmak için yeniden oturum aç.</string>
     <string name="nm_cloud_err_out_of_tokens">Kota bitti.</string>
     <string name="nm_cloud_err_daily_cap">Bugünün token kotası bitti; yarın yenilenir.</string>
-    <string name="nm_cloud_err_allowance">Ücretsiz kota bitti. Bir arkadaşını davet et (ikinize de +¥%1$s) ya da Ayarlar → Sağlayıcılar altından kendi anahtarını ekle; Alibaba Cloud Bailian en hızlısı.</string>
-    <string name="nm_cloud_err_allowance_abroad">Ücretsiz kota bitti. Bir arkadaşını davet et (ikinize de +¥%1$s) ya da Ayarlar → Sağlayıcılar altından kendi anahtarını ekle; OpenRouter en hızlısı: tek hesap, tek anahtar, kullandıkça öde.</string>
-    <string name="nm_cloud_warn_line">Ücretsiz kota bitmek üzere: ¥%2$s içinden ¥%1$s kaldı. Bir arkadaşını davet et (ikinize de +¥%3$s) ya da kendi anahtarını ekle, ikisi de Hesap altında.</string>
     <string name="nm_cloud_err_rate_limited">Aynı anda çok fazla istek. Bir dakika lütfen.</string>
-    <string name="nm_cloud_err_unreachable">DON\'T CARE’a ulaşılamadı. Bağlantıyı kontrol et.</string>
     <string name="nm_cloud_err_generic">Bir şeyler ters gitti.</string>
     <string name="nm_cloud_err_bad_credentials">E-posta ya da parola yanlış.</string>
     <string name="nm_cloud_err_no_password">Bu hesabın henüz parolası yok. Kodla oturum aç, sonra Hesap altından bir parola belirle.</string>
@@ -799,10 +776,6 @@
     <string name="nm_cloud_err_content_rejected">Model sağlayıcısının içerik denetimi bu isteği reddetti. Başka sözcükler deneyin; tekrarlanırsa yeni bir sohbet başlatın, itiraz edilen sözcükler konuşmanın daha önceki kısmında olabilir.</string>
     <string name="nm_cloud_err_provider_busy">Model sağlayıcısı şu anda yoğun. Birazdan yeniden dene.</string>
     <string name="nm_cloud_err_provider_busy_wait">Model sağlayıcısı şu anda yoğun. %1$s sonra yeniden dene.</string>
-    <string name="nm_cloud_err_model_not_offered">DON\'T CARE bu modeli artık sunmuyor. Ayarlar → DON\'T CARE altından başka bir model seç.</string>
-    <string name="nm_cloud_err_relay_down">DON\'T CARE yanıt vermedi. Birazdan yeniden dene.</string>
-    <string name="nm_cloud_err_allowance_paused">Bu relay’de ücretsiz kota şimdilik durduruldu, tükenmedi. Ayarlar → DON\'T CARE altından kendi anahtarını ekle ya da zaten ödediğin bir planla oturum aç. Oturumun, cihazların ve kalan kota olduğu gibi kalır.</string>
-    <string name="nm_cloud_err_service_paused">DON\'T CARE işletmecisi tarafından şimdilik durduruldu; oturumun ve verilerin saklanıyor. Daha sonra yeniden dene.</string>
     <string name="nm_cloud_err_sync_paused">Bu relay’de konuşma eşitleme şimdilik durduruldu; kayıtlı olanlar saklanır ve cihazların kendi başına çalışmaya devam eder.</string>
     <string name="nm_cloud_err_hub_paused">Bu relay’de cihaz bağlantısı şimdilik durduruldu; her cihaz kendi başına çalışmaya devam eder.</string>
     <string name="nm_refusal_relay_says">Relay şunu diyor: %1$s</string>
@@ -889,7 +862,6 @@
     <string name="nm_data_title">Veri denetimleri</string>
     <string name="nm_data_improve">DON\'T CARE’un yapay zekâ modellerini geliştirmeye yardım et</string>
     <string name="nm_data_why">Bu açıkken bu sohbetlerin metni (ne yazdığın, modelin ne yanıtladığı ve çağırmayı seçtiği araçlar) topluluğun kendi açık modelinin eğitim kümesine de girer: belleğin ya da SOUL (sistem istemi) olmadan, araçların döndürdükleri olmadan, resimler olmadan ve kim olduğun olmadan. Kapalıyken başka bir şey girmez; kaydın kendisi sen silene kadar kalır. Kendi anahtarınla yapılan turlar kayıtta olur, eğitim kümesinde asla.</string>
-    <string name="nm_data_record_why">DON\'T CARE, modelleriyle yaptığın sohbetlerin her turunu hesabının kaydı olarak eksiksiz tutar: modele giden, modelin yanıtladığı, araçlar ve döndürdükleri, resimler dosya olarak. 1.0.7 ve sonrası uygulamada kendi anahtarınla yanıtlanan turlar da eklenir. Bu senin verin: yalnızca cihazların ve relay’i işleten kişi okuyabilir.</string>
     <string name="nm_data_record_held">Kayıtta bu hesabın %1$d turu (%2$d tanesi kendi anahtarlarınla) ve %3$d resim var.</string>
     <string name="nm_data_record_empty">Kayıtta bu hesaptan henüz bir şey yok.</string>
     <string name="nm_data_record_keep_days">Bu relay bir turu %1$d gün tutar.</string>
@@ -903,7 +875,6 @@
     <string name="nm_data_delete_sub">Bu hesabın sohbet kaydını ve ondan saklanan her eğitim turunu kaldırır; anahtar şu an açık ya da kapalı olsun. Anahtarı kapatmak saklananları burada silene kadar tutar.</string>
     <string name="nm_data_delete_confirm">Sohbetlerinin kaydı ve saklanan eğitim turları sunucudan kaldırılır. Bu geri alınamaz.</string>
     <string name="nm_data_deleted">Silindi: kayıttan %1$d tur, %2$d dosya, %3$d eğitim turu.</string>
-    <string name="nm_data_sign_in">Kullanmak için DON\'T CARE’da oturum aç.</string>
     <string name="nm_data_privacy">Gizlilik politikası</string>
     <string name="nm_data_status_on">Açık</string>
     <string name="nm_data_status_off">Kapalı</string>
@@ -991,7 +962,6 @@
     <string name="nm_hub_channel">Cihazlarından gelen mesajlar</string>
     <string name="nm_hub_service_channel">Cihazlarına bağlı</string>
     <string name="nm_hub_service_title">DON\'T CARE · cihazlarından erişilebilir</string>
-    <string name="nm_hub_service_connecting">DON\'T CARE’a bağlanıyor…</string>
     <string name="nm_hub_service_alone">Şu anda başka bir cihaz çevrimiçi değil</string>
     <plurals name="nm_hub_service_devices">
         <item quantity="one">%d cihaz çevrimiçi</item>
@@ -1094,13 +1064,10 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">Konuşmaları cihazlarım arasında eşitle</string>
-    <string name="nm_sync_caption">Sohbetlerinin metni, her cihaz aynı konuşmaları göstersin diye DON\'T CARE’da tutulur. Dosyalar ve görseller oluşturuldukları cihazda kalır.</string>
     <string name="nm_sync_sign_in">Eşitlemek için oturum aç</string>
     <string name="nm_sync_on_toast">Açık. Bu telefonun konuşmaları gönderiliyor.</string>
     <string name="nm_sync_off_toast">Kapalı. Tutulanlar silindi.</string>
     <string name="nm_sync_delete">Eşitlenen konuşmaları sil</string>
-    <string name="nm_sync_delete_sub">Konuşmalarının metnini DON\'T CARE’dan kaldırır. Her cihaz zaten sahip olduğunu tutar; eşitleme açık kalır.</string>
-    <string name="nm_sync_delete_confirm">DON\'T CARE’da tutulan konuşmalar kaldırılır. Cihazlarındaki sohbetler olduğu gibi kalır.</string>
     <string name="nm_sync_deleted">Eşitlenen konuşmalar silindi.</string>
     <string name="nm_sync_from">%1$s cihazından</string>
     <string name="nm_sync_attachment_note">[Ek %1$s, oluşturulduğu cihazda kalır]</string>
@@ -1169,7 +1136,6 @@
     <string name="nm_ways_devices">Cihazlar</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Modeller</string>
-    <string name="nm_models_intro">Hangi model neyi yapıyor. Her satır bir seçim açar; orada DON\'T CARE ve eklediğin sağlayıcılar, uygun modelleriyle görünür.</string>
     <string name="nm_models_chat_title">Sohbet</string>
     <string name="nm_models_chat_sub">Seninle konuşan model.</string>
     <string name="nm_models_hands_title">Ekranı kullanma</string>
@@ -1181,19 +1147,12 @@
     <string name="nm_models_chat_applies">Ana sohbet ve yeni sohbetler için geçerlidir; yan sohbet kendi modelini korur.</string>
     <string name="nm_models_media_more">Daha fazla görsel ve klip seçeneği</string>
     <string name="nm_models_media_more_sub">Bir model adı yaz, hangi model olmadan neyin durduğunu gör ya da bir anahtarın hangi video modellerini kullanabildiğini yeniden denetle.</string>
-    <string name="nm_models_cloud_switch">DON\'T CARE modellerini kullan</string>
-    <string name="nm_models_cloud_on_sub">DON\'T CARE aşağıdaki satırların kaynaklarından biridir; üzerinde çalışanlar kotanızdan düşer.</string>
-    <string name="nm_models_cloud_off_sub">Kapalı: \"Bu sefer DON\'T CARE kullan\" seçeneğine dokunmadıkça DON\'T CARE üzerinde hiçbir şey çalışmaz. Eşitleme ve cihazlarınız için oturumunuz açık kalır.</string>
-    <string name="nm_models_cloud_off_refused">Önce kendi sağlayıcını ekle; DON\'T CARE kapalıyken başka hiçbir şey yanıt veremez.</string>
     <string name="nm_chat_no_model">Şu anda yanıt verebilecek bir model yok. Ayarlar › Modeller altında birini seç.</string>
-    <string name="nm_cloud_provider_no_delete">Bu sağlayıcı DON\'T CARE hesabınızın kendisidir. Modellerini kullanmayı bırakmak için yukarıdan kapatın; oturumu kapatmak için Ayarlar › DON\'T CARE bölümünü açın.</string>
-    <string name="nm_welcome_own_key">Bunun yerine kendi API anahtarımı kullan</string>
     <string name="nm_useit_title">Ne için kullanılsın</string>
     <string name="nm_useit_body_signed_out">Bu anahtarın neleri üstleneceğini seç.</string>
     <string name="nm_useit_use">Kullan</string>
     <string name="nm_useit_not_now">Şimdi değil</string>
     <string name="nm_useit_footnote">Bunu istediğin zaman Ayarlar › Modeller altından değiştirebilirsin.</string>
-    <string name="nm_retry_on_cloud">Bu sefer DON\'T CARE kullan</string>
     <string name="nm_hands_why_chat_provider">sohbet sağlayıcındaki ellerin varsayılanı</string>
     <string name="nm_models_auto">Otomatik</string>
     <string name="nm_models_auto_currently">Şu anda %1$s</string>
@@ -1520,16 +1479,11 @@
     <string name="nm_voice_input_button_title">Yerleşik sesli giriş düğmesi</string>
     <string name="nm_voice_input_button_sub">Varsayılan olarak kapalıdır; sesle yazmak için klavye diktesini kullanın veya yerleşik ses panelini açmak için etkinleştirin</string>
     <string name="nm_psync_title">API sağlayıcılarını cihazlarım arasında eşitle</string>
-    <string name="nm_psync_caption">API uç noktalarınız, modelleriniz ve anahtarlarınız oturum açmış tüm cihazların paylaşabilmesi için DON\'T CARE üzerinde AES-256-GCM ile şifrelenerek saklanır. Yerel loopback adresleri ve OAuth oturumları bu cihazda kalır.</string>
     <string name="nm_psync_sign_in">Eşitlemek için oturum açın.</string>
     <string name="nm_psync_kept">Şu ana kadar %1$d eşitlendi.</string>
     <string name="nm_psync_on_toast">Açık. API sağlayıcılarınız eşitleniyor.</string>
-    <string name="nm_psync_off_toast">Kapalı. Eşitlenen API sağlayıcıları DON\'T CARE üzerinden silindi.</string>
-    <string name="nm_psync_off_confirm">Kapatıldığında eşitlenen tüm API sağlayıcıları DON\'T CARE üzerinden hemen silinir. Her cihazdaki yerel ayarlar korunur.</string>
     <string name="nm_psync_turn_off">Kapat</string>
     <string name="nm_psync_delete">Eşitlenen API sağlayıcılarını sil</string>
-    <string name="nm_psync_delete_sub">Şifrelenmiş kopyaları DON\'T CARE üzerinden kaldırır. Her cihaz mevcut ayarlarını korur; eşitleme açık kalır.</string>
-    <string name="nm_psync_delete_confirm">Eşitlenen API sağlayıcıları ve şifrelenmiş anahtarlar DON\'T CARE üzerinden kaldırılacak. Cihazlarınızdaki ayarlar olduğu gibi kalır.</string>
     <string name="nm_psync_deleted">Eşitlenen API sağlayıcıları silindi.</string>
 
     <string name="nm_data_deleted_simple">Kaydedilen kayıtlar silindi.</string>

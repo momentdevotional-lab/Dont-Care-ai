@@ -7,7 +7,6 @@
     <string name="nm_about_upstream">OpenMinis 1.13 をベースにしています</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · 2026-09-24 以降に改変 · ソースは GitHub にあります</string>
     <string name="nm_about_trademark">Meta とは関係ありません</string>
-    <string name="nm_about_trademark_detail">Muse は Meta Platforms, Inc. の商標です。nanoMuse は独立した自由ソフトウェアのプロジェクトです。</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">あなたのエージェントです。タップして名前、アイコン、スタイルを変更できます。</string>
@@ -41,7 +40,6 @@
 
     <!-- First conversation: the scripted opening (see dev.dontcare.onboarding) -->
     <string name="nm_intro_hello">こんにちは、DON\'T CARE です。あなたのスマートフォンの中に住んでいるアシスタントです。いくつかの用事を代わりに引き受けます。</string>
-    <string name="nm_intro_how_i_work">私の働き方について少し:\n\n- 自分のコンピューター（Linux のサンドボックスとブラウザー）を持っているので、コマンドの実行、ウェブサイトを開くこと、フォームの入力ができます。\n- マウントしてもらったファイルや写真を読んで整理し、リマインダーや予定されたタスクを引き受けます。\n- 権限の設定に応じて、必要なときに確認を求めます。\n- メッセージはお使いのモデルに送信されます。会話の同期がオンの場合、DON\'T CARE がデバイス間で会話を同期します。「データ管理」で同期をオフにできます。</string>
     <string name="nm_intro_ask_name">始める前に、あなたのことを何とお呼びすればいいですか？</string>
 
     <!-- First conversation: the name chooser -->
@@ -404,7 +402,6 @@
     <string name="nm_setup_continue">続ける</string>
     <string name="nm_setup_start">始める</string>
     <string name="nm_setup_skip_models">今はスキップ</string>
-    <string name="nm_setup_fine_print">キーはこの端末に残り、選んだプロバイダにだけ送られます。</string>
     <string name="nm_setup_learn_more">詳しく見る</string>
     <string name="nm_setup_settings">設定</string>
 
@@ -649,7 +646,6 @@
     <string name="nm_pc_none_short">なし</string>
     <string name="nm_pc_intro">ここで言えば、コンピューターで実行されます: コマンド、ファイル、そのブラウザーのページ、画面の確認、あるいはそこにある DON\'T CARE へのタスク全体。スマートフォンがコンピューターを動かし、その逆はありません。承認はすべてまずここで決まります。</string>
     <string name="nm_pc_hub_title">簡単な方法: 同じアカウントで DON\'T CARE Desktop</string>
-    <string name="nm_pc_hub_body">コンピューターに DON\'T CARE Desktop をインストールし、この端末のアカウントでサインインしてください。数秒でアカウント → デバイスに表示されます。</string>
     <string name="nm_pc_hub_download">DON\'T CARE Desktop を入手</string>
     <string name="nm_pc_hub_account">アカウントとデバイス</string>
     <string name="nm_pc_section_paired">このアカウントのコンピューター</string>
@@ -659,7 +655,6 @@
     <string name="nm_pc_last_seen">最終確認 %1$s</string>
     <string name="nm_pc_offline">オフライン</string>
     <string name="nm_pc_online">オンライン</string>
-    <string name="nm_pc_account_none">この端末はまだ DON\'T CARE にサインインしていません。まずここでサインインし、次にコンピューターで同じアカウントを使ってください。</string>
     <string name="nm_pc_account_hint">この端末は %1$s としてサインインしています。コンピューターも同じアカウントでサインインする必要があります。</string>
     <string name="nm_pc_checking">確認中…</string>
     <string name="nm_pc_answering">%1$s が応答しました</string>
@@ -689,12 +684,7 @@
     <string name="nm_welcome_tagline">あなたのすべてのデバイスのための、オープンソースのパーソナルエージェント。</string>
     <string name="nm_welcome_email">サインイン（無料）</string>
     <string name="nm_welcome_fine_print">1 つのアカウントでデバイスがつながり、無料のモデル利用も付いてきます。料金はかかりません。自分の API キーはすぐあとで追加できます。</string>
-    <string name="nm_setup_source_title">どのモデルが答えますか？</string>
-    <string name="nm_setup_source_sub">アカウントにはすでにモデルが付いています。自分の API キーも追加でき、いつでも切り替えられます。</string>
-    <string name="nm_setup_source_cloud">DON\'T CARE のモデルを使う</string>
-    <string name="nm_setup_source_cloud_sub">チャットは DeepSeek、ハンズは Qwen。開発者が負担する無料枠がアカウントごとに付きます。設定は不要です。</string>
     <string name="nm_setup_source_own_sub">OpenAI、Anthropic、DeepSeek、百煉、その他の OpenAI 互換エンドポイント。キーはこの端末に残ります。</string>
-    <string name="nm_setup_source_fine_print">両者は競合しません: Cloud のモデルはそのまま使え、モデルグループごとに選べます。</string>
     <string name="nm_setup_password_title">パスワードを設定</string>
     <string name="nm_setup_password_sub">アカウントの準備ができました。パスワードがあれば、コンピューターやほかのスマートフォンでもコードを待たずにすぐサインインできます。</string>
     <string name="nm_setup_password_set">パスワードを設定する</string>
@@ -704,7 +694,6 @@
     <string name="nm_welcome_feat_hands">ハンズ: スマートフォンを使います</string>
     <string name="nm_welcome_feat_hands_sub">列車の予約、食事の注文、アプリ内での調べもの。あなたは見守り、いつでも止められます</string>
     <string name="nm_welcome_feat_reach">リーチ: ここからコンピューターへ</string>
-    <string name="nm_welcome_feat_reach_sub">Mac、Windows、Linux のマシンに DON\'T CARE Desktop を入れて同じアカウントでサインインすれば、スマートフォンから仕事を任せられます</string>
     <string name="nm_welcome_notice">DON\'T CARE は非営利のオープンソースコミュニティプロジェクトです：ずっと無料です。モデルには開発者が負担する無料枠が付き、その後は自分のキーを使います。何も売りません。リレーが保持するものはプライバシーポリシーに書かれ、設定 → データ管理はあなたのものです。</string>
     <string name="nm_welcome_hands_title">スマートフォンを使わせる</string>
     <string name="nm_welcome_hands_sub">2 つの権限で、アプリを開き、タップし、入力を代わりに行えます。各ステップと停止ボタンの付いたカプセルが画面に残ります。ログイン、パスワード、コードは常にあなたのものです。</string>
@@ -712,8 +701,6 @@
     <string name="nm_welcome_skip">今はスキップ</string>
     <string name="nm_welcome_hands_fine_print">これらがなくてもほかの機能はすべて使えます。必要になったら設定 → ハンズにあります。</string>
     <string name="nm_welcome_meet_fine_print">取り消せない操作（削除、送信、支払い）の前には、立ち止まってまずあなたに確認します。</string>
-    <string name="nm_cloud_signin_title">DON\'T CARE で始める</string>
-    <string name="nm_cloud_signin_subtitle">スマートフォンかメールにコードを送ります。パスワードを設定済みならそれでも。</string>
     <string name="nm_cloud_mode_code">コードで</string>
     <string name="nm_cloud_mode_password">パスワードで</string>
     <string name="nm_cloud_password">パスワード</string>
@@ -737,7 +724,6 @@
     <string name="nm_cloud_server_https">自分のネットワークの外にあるサーバーには https を使ってください。プライベートアドレス（10.x、192.168.x、172.16-31.x、localhost、.local や .ts.net の名前）なら http でかまいません。</string>
     <string name="nm_lan_only_https">暗号化なしの http:// は自分のネットワーク内のアドレス（10.x、172.16-31.x、192.168.x、.local 名）にだけ使えます。%1$s には https:// を使ってください。</string>
     <string name="nm_cloud_server_unreachable">%1$s からリレーの応答がありません。アドレスと、リレーが動いているかを確認してください。</string>
-    <string name="nm_cloud_server_default">DON\'T CARE に戻す</string>
     <string name="nm_cloud_server_row">サーバー</string>
     <string name="nm_cloud_server_change">変更</string>
     <string name="nm_cloud_server_change_confirm">この端末のキーは今のサーバーのものです。まずここでサインアウトし、サインイン画面から別のサーバーにサインインしてください。</string>
@@ -746,7 +732,6 @@
     <string name="nm_cloud_sms_region">SMS の確認コードは中国本土の電話番号にしか届きません。代わりにメールアドレスを使ってください。</string>
     <string name="nm_cloud_fine_print">リレーが保持するのはアカウント ID、マスクした識別子、利用回数、そしてエージェントの名前と見た目です。ほかに何を保持し、何をオフにできるかはプライバシーポリシーにあります。</string>
     <string name="nm_cloud_not_signed_in">サインインしていません</string>
-    <string name="nm_cloud_not_signed_in_sub">電話番号かメールアドレスでサインインすると無料枠が使えます。自分のプロバイダはそのまま残ります。</string>
     <string name="nm_cloud_sign_in">サインイン</string>
     <string name="nm_cloud_channel_phone">電話番号</string>
     <string name="nm_cloud_channel_email">メール</string>
@@ -758,13 +743,9 @@
     <string name="nm_cloud_used_today_open">今日 %1$s</string>
     <string name="nm_cloud_refresh">残高を更新</string>
     <string name="nm_cloud_refreshing">更新中…</string>
-    <string name="nm_cloud_how_it_works">DON\'T CARE はこのアプリでは普通のプロバイダの 1 つです: そのモデルはプロバイダに一覧され、モデルグループで自分のものと混ぜて使えます。</string>
     <string name="nm_cloud_open_provider">プロバイダ設定</string>
     <string name="nm_cloud_sign_out">サインアウト</string>
-    <string name="nm_cloud_sign_out_sub">この端末のキーは失効し、Cloud プロバイダは削除されます。無料枠はアカウントに残ります。</string>
-    <string name="nm_cloud_sign_out_confirm">DON\'T CARE プロバイダとそのモデルがこの端末から削除されます。</string>
     <string name="nm_cloud_row_remaining">残り %1$s</string>
-    <string name="nm_cloud_row_sign_in">サインイン</string>
     <string name="nm_cloud_err_bad_identifier">メールアドレスの形式ではないようです。</string>
     <string name="nm_cloud_err_code_wrong">コードが違います。</string>
     <string name="nm_cloud_err_code_expired">コードの期限が切れました。新しいコードを送ってください。</string>
@@ -776,11 +757,7 @@
     <string name="nm_cloud_err_account_deleted">このアカウントは削除されました。もう一度サインインすると新しいアカウントが作られます。</string>
     <string name="nm_cloud_err_out_of_tokens">無料枠を使い切りました。</string>
     <string name="nm_cloud_err_daily_cap">今日のトークン枠を使い切りました。明日戻ります。</string>
-    <string name="nm_cloud_err_allowance">無料枠を使い切りました。友だちを招待する（お互いに +¥%1$s）か、設定 → プロバイダで自分のキーを追加してください。Alibaba Cloud 百煉が手早い方法です。</string>
-    <string name="nm_cloud_err_allowance_abroad">無料枠を使い切りました。友だちを招待する（お互いに +¥%1$s）か、設定 → プロバイダで自分のキーを追加してください。OpenRouter が手早い方法です: 1 つのアカウント、1 つのキー、従量課金。</string>
-    <string name="nm_cloud_warn_line">無料枠が残りわずかです: ¥%2$s 中 ¥%1$s が残っています。友だちを招待する（お互いに +¥%3$s）か、自分のキーを追加してください、どちらもアカウントにあります。</string>
     <string name="nm_cloud_err_rate_limited">一度に多くのリクエストが集中しています。少しお待ちください。</string>
-    <string name="nm_cloud_err_unreachable">DON\'T CARE に接続できません。接続を確認してください。</string>
     <string name="nm_cloud_err_generic">問題が起きました。</string>
     <string name="nm_cloud_err_bad_credentials">メールアドレスまたはパスワードが違います。</string>
     <string name="nm_cloud_err_no_password">このアカウントにはまだパスワードがありません。コードでサインインしてから、アカウントで設定してください。</string>
@@ -796,10 +773,6 @@
     <string name="nm_cloud_err_content_rejected">モデル提供元のコンテンツ審査がこのリクエストを通しませんでした。言い方を変えてみてください。続くようなら新しいチャットを始めてください。問題とされた言葉は会話のもっと前にあることもあります。</string>
     <string name="nm_cloud_err_provider_busy">モデル提供元が混み合っています。少ししてからもう一度お試しください。</string>
     <string name="nm_cloud_err_provider_busy_wait">モデル提供元が混み合っています。%1$s 後にもう一度お試しください。</string>
-    <string name="nm_cloud_err_model_not_offered">DON\'T CARE ではそのモデルの提供を終了しました。設定 → DON\'T CARE で別のモデルを選んでください。</string>
-    <string name="nm_cloud_err_relay_down">DON\'T CARE から応答がありませんでした。少ししてからもう一度お試しください。</string>
-    <string name="nm_cloud_err_allowance_paused">このリレーでは無料枠を一時停止しているだけで、使い切ったわけではありません。設定 → DON\'T CARE で自分のキーを追加するか、すでに契約しているプランでサインインしてください。サインイン、デバイス、残りの枠はそのまま残ります。</string>
-    <string name="nm_cloud_err_service_paused">DON\'T CARE は運営者により一時停止中です。サインインとデータは保持されます。後でもう一度お試しください。</string>
     <string name="nm_cloud_err_sync_paused">このリレーでは会話の同期を一時停止しています。保存済みの内容は残り、各デバイスは単独で動き続けます。</string>
     <string name="nm_cloud_err_hub_paused">このリレーではデバイス間の連携を一時停止しています。各デバイスは単独で動き続けます。</string>
     <string name="nm_refusal_relay_says">リレーからの説明: %1$s</string>
@@ -886,7 +859,6 @@
     <string name="nm_data_title">データ管理</string>
     <string name="nm_data_improve">DON\'T CARE の AI モデルの改善に協力する</string>
     <string name="nm_data_why">オンの間、これらのチャットのテキスト（あなたが書いたこと、モデルの答え、モデルが呼ぶことにしたツール）は、コミュニティ自身のオープンモデルの学習データにも入ります。メモリや SOUL（システムプロンプト）、ツールが返した内容、画像、あなたが誰かは含みません。オフにすると以後は入りません。記録そのものは削除するまで残ります。自分のキーでのターンは記録に入り、学習データには決して入りません。</string>
-    <string name="nm_data_record_why">DON\'T CARE は、そのモデルとのチャットの各ターンをまるごと、あなたのアカウントの記録として保持します。モデルに送られた内容、モデルの答え、ツールとツールが返した内容、画像はファイルとして保持します。1.0.7 以降のアプリでは、自分のキーで答えたターンも加わります。これはあなたのデータで、読めるのはあなたの端末とリレーを運用する人だけです。</string>
     <string name="nm_data_record_held">記録にはこのアカウントの %1$d ターン（うち %2$d ターンは自分のキー）、画像 %3$d 枚があります。</string>
     <string name="nm_data_record_empty">記録にはこのアカウントの内容がまだありません。</string>
     <string name="nm_data_record_keep_days">このリレーはターンを %1$d 日間保持します。</string>
@@ -900,7 +872,6 @@
     <string name="nm_data_delete_sub">このアカウントのチャットの記録と、保持しているすべての学習ターンを削除します。スイッチが今オンかオフかは関係ありません。スイッチをオフにしただけでは、ここで削除するまで保持されたままです。</string>
     <string name="nm_data_delete_confirm">チャットの記録と保持している学習ターンがサーバーから削除されます。元に戻せません。</string>
     <string name="nm_data_deleted">削除しました：記録 %1$d ターン、ファイル %2$d 件、学習ターン %3$d ターン。</string>
-    <string name="nm_data_sign_in">使うには DON\'T CARE にサインインしてください。</string>
     <string name="nm_data_privacy">プライバシーポリシー</string>
     <string name="nm_data_status_on">オン</string>
     <string name="nm_data_status_off">オフ</string>
@@ -988,7 +959,6 @@
     <string name="nm_hub_channel">デバイスからのメッセージ</string>
     <string name="nm_hub_service_channel">デバイスと接続中</string>
     <string name="nm_hub_service_title">DON\'T CARE · デバイスから到達可能</string>
-    <string name="nm_hub_service_connecting">DON\'T CARE に接続しています…</string>
     <string name="nm_hub_service_alone">今はほかにオンラインのデバイスがありません</string>
     <plurals name="nm_hub_service_devices">
         <item quantity="other">%d 台のデバイスがオンライン</item>
@@ -1090,13 +1060,10 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">デバイス間で会話を同期</string>
-    <string name="nm_sync_caption">チャットのテキストを DON\'T CARE に保持し、すべてのデバイスで同じ会話を表示します。ファイルと画像は作られたデバイスに残ります。</string>
     <string name="nm_sync_sign_in">同期するにはサインイン</string>
     <string name="nm_sync_on_toast">オンにしました。この端末の会話を送信しています。</string>
     <string name="nm_sync_off_toast">オフにしました。保持されていたものは削除されました。</string>
     <string name="nm_sync_delete">同期した会話を削除</string>
-    <string name="nm_sync_delete_sub">会話のテキストを DON\'T CARE から削除します。各デバイスはすでに持っているものを保持し、同期はオンのままです。</string>
-    <string name="nm_sync_delete_confirm">DON\'T CARE に保持されている会話が削除されます。デバイス上のチャットはそのまま残ります。</string>
     <string name="nm_sync_deleted">同期した会話を削除しました。</string>
     <string name="nm_sync_from">%1$s から</string>
     <string name="nm_sync_attachment_note">[添付 %1$s、作られたデバイスに残ります]</string>
@@ -1165,7 +1132,6 @@
     <string name="nm_ways_devices">デバイス</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">モデル</string>
-    <string name="nm_models_intro">どのモデルが何を担当するか。各行を開くと選択画面になり、DON\'T CARE と追加したプロバイダーが、合うモデルとともに並びます。</string>
     <string name="nm_models_chat_title">チャット</string>
     <string name="nm_models_chat_sub">あなたと話すモデル。</string>
     <string name="nm_models_hands_title">画面の操作</string>
@@ -1177,19 +1143,12 @@
     <string name="nm_models_chat_applies">メインチャットと新しいチャットに適用されます。サイドチャットは各自のモデルを保ちます。</string>
     <string name="nm_models_media_more">画像と動画のその他のオプション</string>
     <string name="nm_models_media_more_sub">モデル名を入力する、各モデルがないと何が止まるかを見る、キーで使える動画モデルを再確認する。</string>
-    <string name="nm_models_cloud_switch">DON\'T CARE のモデルを使う</string>
-    <string name="nm_models_cloud_on_sub">DON\'T CARE は下の各行の提供元のひとつで、そこで動いた分は利用枠から差し引かれます。</string>
-    <string name="nm_models_cloud_off_sub">オフにすると「今回は DON\'T CARE を使う」をタップしない限り、DON\'T CARE では何も動きません。同期と端末のためにサインインは保たれます。</string>
-    <string name="nm_models_cloud_off_refused">先に自分のプロバイダーを追加してください。DON\'T CARE をオフにすると、ほかに答えられるものがありません。</string>
     <string name="nm_chat_no_model">いま答えられるモデルがありません。設定 › モデルで一つ選んでください。</string>
-    <string name="nm_cloud_provider_no_delete">このプロバイダーは DON\'T CARE のアカウントそのものです。モデルを使わないようにするには上のスイッチをオフにし、サインアウトするには「設定 › DON\'T CARE」を開いてください。</string>
-    <string name="nm_welcome_own_key">自分の API キーを使う</string>
     <string name="nm_useit_title">何に使うか</string>
     <string name="nm_useit_body_signed_out">このキーに任せることを選んでください。</string>
     <string name="nm_useit_use">使う</string>
     <string name="nm_useit_not_now">今はしない</string>
     <string name="nm_useit_footnote">設定 › モデル からいつでも変更できます。</string>
-    <string name="nm_retry_on_cloud">今回は DON\'T CARE を使う</string>
     <string name="nm_hands_why_chat_provider">チャットのプロバイダーでのハンズの既定</string>
     <string name="nm_models_auto">自動</string>
     <string name="nm_models_auto_currently">現在は %1$s</string>
@@ -1516,16 +1475,11 @@
     <string name="nm_voice_input_button_title">内蔵音声入力ボタン</string>
     <string name="nm_voice_input_button_sub">初期設定ではオフです。キーボードの音声入力を使うか、オンにして入力欄から内蔵音声パネルを開けます</string>
     <string name="nm_psync_title">デバイス間で API プロバイダーを同期</string>
-    <string name="nm_psync_caption">API エンドポイント、モデル一覧、キーは AES-256-GCM で暗号化して DON\'T CARE に保存され、ログイン中の全デバイスで共有されます。ローカルのループバックアドレスと OAuth ログインはこの端末に残ります。</string>
     <string name="nm_psync_sign_in">同期するにはサインインしてください。</string>
     <string name="nm_psync_kept">現在 %1$d 件を同期中です。</string>
     <string name="nm_psync_on_toast">オンにしました。API プロバイダーを同期しています。</string>
-    <string name="nm_psync_off_toast">オフにしました。同期済みの API プロバイダーを DON\'T CARE から削除しました。</string>
-    <string name="nm_psync_off_confirm">オフにすると、DON\'T CARE 上の同期済み API プロバイダーは直ちに削除されます。各デバイスのローカル設定は残ります。</string>
     <string name="nm_psync_turn_off">オフにする</string>
     <string name="nm_psync_delete">同期済みの API プロバイダーを削除</string>
-    <string name="nm_psync_delete_sub">DON\'T CARE から暗号化コピーを削除します。各デバイスの設定は保持され、同期はオンのままです。</string>
-    <string name="nm_psync_delete_confirm">同期済みの API プロバイダーと暗号化キーを DON\'T CARE から削除します。各デバイスの設定はそのまま残ります。</string>
     <string name="nm_psync_deleted">同期済みの API プロバイダーを削除しました。</string>
 
     <string name="nm_data_deleted_simple">保存済みの記録を削除しました。</string>

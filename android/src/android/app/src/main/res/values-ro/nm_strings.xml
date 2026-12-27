@@ -7,7 +7,6 @@
     <string name="nm_about_upstream">Bazat pe OpenMinis 1.13</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · modificat de la 2026-09-24 · sursa pe GitHub</string>
     <string name="nm_about_trademark">Fără legătură cu Meta</string>
-    <string name="nm_about_trademark_detail">Muse este o marcă înregistrată a Meta Platforms, Inc. nanoMuse este un proiect independent de software liber.</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">Agentul tău. Atinge pentru a-i schimba numele, pictograma sau stilul.</string>
@@ -45,7 +44,6 @@
 
     <!-- First conversation: the scripted opening (see dev.dontcare.onboarding) -->
     <string name="nm_intro_hello">Bună, sunt DON\'T CARE, asistentul care trăiește pe telefonul tău. Lasă-mă să-ți iau câteva lucruri de pe cap.</string>
-    <string name="nm_intro_how_i_work">Câteva lucruri despre cum lucrez:\n\n- Am propriul computer (un sandbox Linux și un browser), așa că pot rula comenzi, deschide site-uri și completa formulare.\n- Pot citi și organiza fișierele și fotografiile pe care mi le pui la dispoziție și pot avea grijă de mementouri și de sarcinile programate.\n- Permisiunile pe care le setezi stabilesc când îți cer confirmarea.\n- Mesajele tale sunt trimise modelului pe care îl folosești. Când sincronizarea este activă, DON\'T CARE sincronizează conversațiile între dispozitivele tale. O poți dezactiva din „Controlul datelor”.</string>
     <string name="nm_intro_ask_name">Înainte să începem, cum să-ți spun?</string>
 
     <!-- First conversation: the name chooser -->
@@ -410,7 +408,6 @@
     <string name="nm_setup_continue">Continuă</string>
     <string name="nm_setup_start">Începe</string>
     <string name="nm_setup_skip_models">Sari peste deocamdată</string>
-    <string name="nm_setup_fine_print">Cheia ta rămâne pe acest telefon și e trimisă doar furnizorului pe care l-ai ales.</string>
     <string name="nm_setup_learn_more">Află mai multe</string>
     <string name="nm_setup_settings">Setări</string>
 
@@ -655,7 +652,6 @@
     <string name="nm_pc_none_short">Niciunul</string>
     <string name="nm_pc_intro">Spui aici, se face pe computerul tău: o comandă, un fișier, o pagină în browserul lui, o privire pe ecranul lui sau o sarcină întreagă pentru DON\'T CARE de acolo. Telefonul conduce computerul, niciodată invers; fiecare aprobare se decide mai întâi aici.</string>
     <string name="nm_pc_hub_title">Calea simplă: DON\'T CARE Desktop, același cont</string>
-    <string name="nm_pc_hub_body">Instalează DON\'T CARE Desktop pe computer și conectează-te cu contul acestui telefon; apare sub Cont → Dispozitive în câteva secunde.</string>
     <string name="nm_pc_hub_download">Descarcă DON\'T CARE Desktop</string>
     <string name="nm_pc_hub_account">Cont și dispozitive</string>
     <string name="nm_pc_section_paired">Computere pe acest cont</string>
@@ -665,7 +661,6 @@
     <string name="nm_pc_last_seen">văzut %1$s</string>
     <string name="nm_pc_offline">offline</string>
     <string name="nm_pc_online">online</string>
-    <string name="nm_pc_account_none">Acest telefon nu e conectat încă la DON\'T CARE; conectează-te mai întâi, apoi computerul cu același cont.</string>
     <string name="nm_pc_account_hint">Acest telefon e conectat ca %1$s; computerul trebuie să se conecteze cu același cont.</string>
     <string name="nm_pc_checking">Se verifică…</string>
     <string name="nm_pc_answering">%1$s răspunde</string>
@@ -695,12 +690,7 @@
     <string name="nm_welcome_tagline">Un agent personal open source pentru fiecare dispozitiv pe care îl ai.</string>
     <string name="nm_welcome_email">Conectează-te (gratuit)</string>
     <string name="nm_welcome_fine_print">Un singur cont îți ține dispozitivele împreună și poartă utilizarea gratuită a modelului; nu se percepe nimic. Propria cheie API poate fi adăugată imediat după.</string>
-    <string name="nm_setup_source_title">Care model răspunde?</string>
-    <string name="nm_setup_source_sub">Contul tău aduce deja unul. Poți adăuga și propria cheie API și poți comuta oricând.</string>
-    <string name="nm_setup_source_cloud">Folosește modelul DON\'T CARE</string>
-    <string name="nm_setup_source_cloud_sub">DeepSeek pentru chat și Qwen pentru mâini, cu un credit gratuit per cont plătit de dezvoltator. Nimic de configurat.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian și alte endpointuri compatibile OpenAI. Cheia rămâne pe acest telefon.</string>
-    <string name="nm_setup_source_fine_print">Cele două nu concurează: modelul Cloud rămâne disponibil, iar fiecare grup de modele își alege propriul.</string>
     <string name="nm_setup_password_title">Setează o parolă</string>
     <string name="nm_setup_password_sub">Contul tău e activ. Cu o parolă, computerele și celelalte telefoane ale tale se conectează imediat, fără să aștepte un cod.</string>
     <string name="nm_setup_password_set">Setează parola</string>
@@ -710,7 +700,6 @@
     <string name="nm_welcome_feat_hands">Mâini: îți folosește telefonul</string>
     <string name="nm_welcome_feat_hands_sub">Rezervă trenul, comandă masa, caută ceva într-o aplicație; tu privești și îl poți opri oricând</string>
     <string name="nm_welcome_feat_reach">Acces: computerele tale, de aici</string>
-    <string name="nm_welcome_feat_reach_sub">Instalează DON\'T CARE Desktop pe un Mac, un Windows sau un Linux, conectează-te cu același cont și dă-i de lucru de pe telefon</string>
     <string name="nm_welcome_notice">DON\'T CARE este un proiect comunitar open source, nonprofit: gratuit, pentru totdeauna. Modelul vine cu un credit gratuit plătit de dezvoltator; după aceea, propria ta cheie. Nimic nu se vinde; ce păstrează relay-ul e în politica de confidențialitate, iar Setări → Controlul datelor e al tău.</string>
     <string name="nm_welcome_hands_title">Lasă-l să-ți folosească telefonul</string>
     <string name="nm_welcome_hands_sub">Cu două permisiuni poate deschide aplicații, atinge și tasta pentru tine. O capsulă cu fiecare pas și un buton Stop rămâne pe ecran; autentificările, parolele și codurile sunt întotdeauna ale tale.</string>
@@ -718,8 +707,6 @@
     <string name="nm_welcome_skip">Sari peste deocamdată</string>
     <string name="nm_welcome_hands_fine_print">Tot restul merge și fără ele. Le găsești sub Setări → Mâini oricând le vrei.</string>
     <string name="nm_welcome_meet_fine_print">Înainte de orice nu poate fi anulat (ștergere, trimitere, plată) se oprește și te întreabă mai întâi.</string>
-    <string name="nm_cloud_signin_title">Începe cu DON\'T CARE</string>
-    <string name="nm_cloud_signin_subtitle">Un cod pe telefon sau în inbox, sau parola ta, odată ce ai setat una.</string>
     <string name="nm_cloud_mode_code">Cu un cod</string>
     <string name="nm_cloud_mode_password">Cu o parolă</string>
     <string name="nm_cloud_password">Parolă</string>
@@ -743,7 +730,6 @@
     <string name="nm_cloud_server_https">Folosește https pentru un server din afara propriei rețele. http e în regulă pentru o adresă privată (10.x, 192.168.x, 172.16-31.x, localhost, un nume .local sau .ts.net).</string>
     <string name="nm_lan_only_https">http:// necriptat funcționează doar pentru adrese din propria rețea (10.x, 172.16-31.x, 192.168.x, nume .local); folosește https:// pentru %1$s.</string>
     <string name="nm_cloud_server_unreachable">Niciun relay nu a răspuns la %1$s. Verifică adresa și dacă relay-ul rulează.</string>
-    <string name="nm_cloud_server_default">Înapoi la DON\'T CARE</string>
     <string name="nm_cloud_server_row">Server</string>
     <string name="nm_cloud_server_change">Schimbă</string>
     <string name="nm_cloud_server_change_confirm">Cheia acestui telefon aparține serverului actual. Deconectează-te mai întâi aici, apoi conectează-te la celălalt server din ecranul de conectare.</string>
@@ -752,7 +738,6 @@
     <string name="nm_cloud_sms_region">Codurile prin SMS ajung doar la numere din China continentală. Folosește în schimb o adresă de e-mail.</string>
     <string name="nm_cloud_fine_print">Relay-ul păstrează un id de cont, un identificator mascat, contoare de utilizare și numele și aspectul agentului tău; ce altceva, și ce poți opri tu, e în politica de confidențialitate.</string>
     <string name="nm_cloud_not_signed_in">Neconectat</string>
-    <string name="nm_cloud_not_signed_in_sub">Conectează-te cu un număr de telefon sau un e-mail pentru un credit gratuit. Furnizorii tăi rămân așa cum sunt.</string>
     <string name="nm_cloud_sign_in">Conectează-te</string>
     <string name="nm_cloud_channel_phone">Număr de telefon</string>
     <string name="nm_cloud_channel_email">E-mail</string>
@@ -764,13 +749,9 @@
     <string name="nm_cloud_used_today_open">Azi %1$s</string>
     <string name="nm_cloud_refresh">Actualizează soldul</string>
     <string name="nm_cloud_refreshing">Se actualizează…</string>
-    <string name="nm_cloud_how_it_works">DON\'T CARE e un furnizor obișnuit în această aplicație: modelele lui sunt listate sub Furnizori și pot fi combinate cu ale tale într-un grup de modele.</string>
     <string name="nm_cloud_open_provider">Setările furnizorului</string>
     <string name="nm_cloud_sign_out">Deconectează-te</string>
-    <string name="nm_cloud_sign_out_sub">Cheia acestui telefon e revocată și furnizorul Cloud e eliminat; creditul rămâne la contul tău.</string>
-    <string name="nm_cloud_sign_out_confirm">Furnizorul DON\'T CARE și modelele lui vor fi eliminate de pe acest telefon.</string>
     <string name="nm_cloud_row_remaining">%1$s rămase</string>
-    <string name="nm_cloud_row_sign_in">Conectează-te</string>
     <string name="nm_cloud_err_bad_identifier">Nu pare o adresă de e-mail.</string>
     <string name="nm_cloud_err_code_wrong">Cod greșit.</string>
     <string name="nm_cloud_err_code_expired">Codul a expirat; trimite unul nou.</string>
@@ -782,11 +763,7 @@
     <string name="nm_cloud_err_account_deleted">Acest cont a fost șters. Conectează-te din nou ca să începi unul nou.</string>
     <string name="nm_cloud_err_out_of_tokens">Creditul s-a epuizat.</string>
     <string name="nm_cloud_err_daily_cap">Cota de tokenuri de azi s-a epuizat; revine mâine.</string>
-    <string name="nm_cloud_err_allowance">Creditul gratuit s-a epuizat. Invită un prieten (+¥%1$s pentru fiecare dintre voi) sau adaugă propria cheie sub Setări → Furnizori; Alibaba Cloud Bailian e varianta rapidă.</string>
-    <string name="nm_cloud_err_allowance_abroad">Creditul gratuit s-a epuizat. Invită un prieten (+¥%1$s pentru fiecare dintre voi) sau adaugă propria cheie sub Setări → Furnizori; OpenRouter e varianta rapidă: un cont, o cheie, plată după consum.</string>
-    <string name="nm_cloud_warn_line">Creditul gratuit e aproape epuizat: ¥%1$s din ¥%2$s rămași. Invită un prieten (+¥%3$s pentru fiecare dintre voi) sau adaugă propria cheie, ambele sub Cont.</string>
     <string name="nm_cloud_err_rate_limited">Prea multe cereri deodată. O clipă, te rog.</string>
-    <string name="nm_cloud_err_unreachable">Nu s-a putut contacta DON\'T CARE. Verifică conexiunea.</string>
     <string name="nm_cloud_err_generic">Ceva n-a mers.</string>
     <string name="nm_cloud_err_bad_credentials">E-mail sau parolă greșită.</string>
     <string name="nm_cloud_err_no_password">Acest cont nu are încă parolă. Conectează-te cu un cod, apoi setează una sub Cont.</string>
@@ -802,10 +779,6 @@
     <string name="nm_cloud_err_content_rejected">Verificarea de conținut a furnizorului modelului a respins această cerere. Încearcă alte cuvinte sau, dacă se repetă, începe o conversație nouă: cuvintele respinse pot fi mai devreme în conversație.</string>
     <string name="nm_cloud_err_provider_busy">Furnizorul modelului e ocupat acum. Reîncearcă peste puțin timp.</string>
     <string name="nm_cloud_err_provider_busy_wait">Furnizorul modelului e ocupat acum. Reîncearcă peste %1$s.</string>
-    <string name="nm_cloud_err_model_not_offered">DON\'T CARE nu mai oferă acest model. Alege altul din Setări → DON\'T CARE.</string>
-    <string name="nm_cloud_err_relay_down">DON\'T CARE nu a răspuns. Reîncearcă peste puțin timp.</string>
-    <string name="nm_cloud_err_allowance_paused">Creditul gratuit e oprit pe acest relay deocamdată, nu epuizat. Adaugă o cheie proprie sau conectează-te cu un abonament pe care îl plătești deja, din Setări → DON\'T CARE. Conectarea, dispozitivele și ce a rămas stau așa cum sunt.</string>
-    <string name="nm_cloud_err_service_paused">DON\'T CARE e oprit de operator deocamdată; conectarea și datele tale sunt păstrate. Reîncearcă mai târziu.</string>
     <string name="nm_cloud_err_sync_paused">Sincronizarea conversațiilor e oprită pe acest relay deocamdată; ce e stocat se păstrează, iar dispozitivele tale merg mai departe pe cont propriu.</string>
     <string name="nm_cloud_err_hub_paused">Legătura între dispozitive e oprită pe acest relay deocamdată; fiecare dispozitiv merge mai departe pe cont propriu.</string>
     <string name="nm_refusal_relay_says">Relay-ul spune: %1$s</string>
@@ -892,7 +865,6 @@
     <string name="nm_data_title">Controlul datelor</string>
     <string name="nm_data_improve">Ajută la îmbunătățirea modelelor AI DON\'T CARE</string>
     <string name="nm_data_why">Cât e pornit, textul acestor conversații (ce ai scris, ce a răspuns modelul și uneltele pe care a ales să le apeleze) intră și în setul de antrenare al modelului deschis al comunității: fără memoria ta sau SOUL (promptul de sistem), fără ce au returnat uneltele, fără imagini și fără cine ești. Oprit, nimic în plus nu mai intră; înregistrarea în sine rămâne până o ștergi. Schimburile cu propria ta cheie sunt în înregistrare, niciodată în setul de antrenare.</string>
-    <string name="nm_data_record_why">DON\'T CARE păstrează întreg fiecare schimb al conversațiilor tale cu modelele sale ca înregistrare a contului tău: ce a plecat spre model, ce a răspuns, uneltele și ce au returnat, imaginile ca fișiere. De la aplicația 1.0.7 intră și schimburile la care s-a răspuns cu propria ta cheie. Sunt datele tale: doar dispozitivele tale și cine ține relay-ul le pot citi.</string>
     <string name="nm_data_record_held">Înregistrarea ține %1$d schimburi ale acestui cont (%2$d cu propriile tale chei), cu %3$d imagini.</string>
     <string name="nm_data_record_empty">Înregistrarea nu ține încă nimic din acest cont.</string>
     <string name="nm_data_record_keep_days">Acest relay păstrează un schimb %1$d zile.</string>
@@ -906,7 +878,6 @@
     <string name="nm_data_delete_sub">Elimină înregistrarea conversațiilor acestui cont și fiecare schimb de antrenare păstrat din ea, fie că întrerupătorul e acum pornit sau oprit. Oprirea întrerupătorului păstrează ce s-a păstrat până ștergi aici.</string>
     <string name="nm_data_delete_confirm">Înregistrarea conversațiilor tale și schimburile de antrenare păstrate sunt eliminate de pe server. Nu se poate anula.</string>
     <string name="nm_data_deleted">Șters: %1$d schimburi din înregistrare, %2$d fișiere, %3$d schimburi de antrenare.</string>
-    <string name="nm_data_sign_in">Conectează-te la DON\'T CARE pentru a-l folosi.</string>
     <string name="nm_data_privacy">Politica de confidențialitate</string>
     <string name="nm_data_status_on">Pornit</string>
     <string name="nm_data_status_off">Oprit</string>
@@ -994,7 +965,6 @@
     <string name="nm_hub_channel">Mesaje de la dispozitivele tale</string>
     <string name="nm_hub_service_channel">Conectat la dispozitivele tale</string>
     <string name="nm_hub_service_title">DON\'T CARE · accesibil de pe dispozitivele tale</string>
-    <string name="nm_hub_service_connecting">Se conectează la DON\'T CARE…</string>
     <string name="nm_hub_service_alone">Niciun alt dispozitiv nu e online acum</string>
     <plurals name="nm_hub_service_devices">
         <item quantity="one">%d dispozitiv online</item>
@@ -1098,13 +1068,10 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">Sincronizează conversațiile între dispozitivele mele</string>
-    <string name="nm_sync_caption">Textul conversațiilor tale e păstrat pe DON\'T CARE, ca fiecare dispozitiv să arate aceleași conversații. Fișierele și imaginile rămân pe dispozitivul pe care au fost create.</string>
     <string name="nm_sync_sign_in">Conectează-te pentru a sincroniza</string>
     <string name="nm_sync_on_toast">Pornit. Conversațiile acestui telefon se trimit.</string>
     <string name="nm_sync_off_toast">Oprit. Ce era păstrat a fost șters.</string>
     <string name="nm_sync_delete">Șterge conversațiile sincronizate</string>
-    <string name="nm_sync_delete_sub">Elimină textul conversațiilor tale de pe DON\'T CARE. Fiecare dispozitiv păstrează ce are deja; sincronizarea rămâne pornită.</string>
-    <string name="nm_sync_delete_confirm">Conversațiile păstrate pe DON\'T CARE sunt eliminate. Conversațiile de pe dispozitivele tale rămân așa cum sunt.</string>
     <string name="nm_sync_deleted">Conversațiile sincronizate au fost șterse.</string>
     <string name="nm_sync_from">De la %1$s</string>
     <string name="nm_sync_attachment_note">[Atașament %1$s, rămâne pe dispozitivul pe care a fost creat]</string>
@@ -1173,7 +1140,6 @@
     <string name="nm_ways_devices">Dispozitive</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Modele</string>
-    <string name="nm_models_intro">Care model face ce. Fiecare rând deschide o listă de alegere; acolo apar DON\'T CARE și furnizorii adăugați de tine, cu modelele potrivite.</string>
     <string name="nm_models_chat_title">Chat</string>
     <string name="nm_models_chat_sub">Modelul care vorbește cu tine.</string>
     <string name="nm_models_hands_title">Operarea ecranului</string>
@@ -1185,19 +1151,12 @@
     <string name="nm_models_chat_applies">Se aplică la chatul principal și la chaturile noi; un chat secundar își păstrează modelul.</string>
     <string name="nm_models_media_more">Mai multe opțiuni pentru imagini și clipuri</string>
     <string name="nm_models_media_more_sub">Scrie numele unui model, vezi ce se oprește fără fiecare model sau verifică din nou ce modele video poate folosi o cheie.</string>
-    <string name="nm_models_cloud_switch">Folosește modelele DON\'T CARE</string>
-    <string name="nm_models_cloud_on_sub">DON\'T CARE este una dintre sursele rândurilor de mai jos; ce rulează pe el se scade din cota ta.</string>
-    <string name="nm_models_cloud_off_sub">Oprit: nimic nu rulează pe DON\'T CARE decât dacă atingi \"Folosește DON\'T CARE de data asta\". Rămâi conectat pentru sincronizare și dispozitivele tale.</string>
-    <string name="nm_models_cloud_off_refused">Adaugă mai întâi un furnizor al tău; cu DON\'T CARE oprit, nimic altceva nu ar putea răspunde.</string>
     <string name="nm_chat_no_model">Niciun model nu poate răspunde acum. Alege unul în Setări › Modele.</string>
-    <string name="nm_cloud_provider_no_delete">Acest furnizor este contul tău DON\'T CARE. Oprește-l mai sus ca să nu-i mai folosești modelele; pentru deconectare, deschide Setări › DON\'T CARE.</string>
-    <string name="nm_welcome_own_key">Folosește propria cheie API</string>
     <string name="nm_useit_title">La ce să o folosești</string>
     <string name="nm_useit_body_signed_out">Alege de ce să se ocupe această cheie.</string>
     <string name="nm_useit_use">Folosește</string>
     <string name="nm_useit_not_now">Nu acum</string>
     <string name="nm_useit_footnote">Poți schimba asta oricând din Setări › Modele.</string>
-    <string name="nm_retry_on_cloud">Folosește DON\'T CARE de data aceasta</string>
     <string name="nm_hands_why_chat_provider">implicitul mâinilor de la furnizorul tău de chat</string>
     <string name="nm_models_auto">Automat</string>
     <string name="nm_models_auto_currently">În prezent %1$s</string>
@@ -1524,16 +1483,11 @@
     <string name="nm_voice_input_button_title">Buton integrat de introducere vocală</string>
     <string name="nm_voice_input_button_sub">Dezactivat implicit; folosește dictarea tastaturii pentru voce în text sau activează-l pentru a deschide panoul vocal integrat</string>
     <string name="nm_psync_title">Sincronizează furnizorii API între dispozitivele mele</string>
-    <string name="nm_psync_caption">Adresele API, modelele și cheile tale sunt criptate cu AES-256-GCM în DON\'T CARE pentru a fi partajate între toate dispozitivele conectate. Adresele locale loopback și conectările OAuth rămân pe acest dispozitiv.</string>
     <string name="nm_psync_sign_in">Conectează-te pentru a sincroniza.</string>
     <string name="nm_psync_kept">%1$d sincronizați până acum.</string>
     <string name="nm_psync_on_toast">Activat. Furnizorii tăi API sunt în curs de sincronizare.</string>
-    <string name="nm_psync_off_toast">Dezactivat. Furnizorii API sincronizați au fost șterși din DON\'T CARE.</string>
-    <string name="nm_psync_off_confirm">Dezactivarea șterge imediat toți furnizorii API sincronizați din DON\'T CARE. Configurările locale de pe fiecare dispozitiv rămân.</string>
     <string name="nm_psync_turn_off">Dezactivează</string>
     <string name="nm_psync_delete">Șterge furnizorii API sincronizați</string>
-    <string name="nm_psync_delete_sub">Elimină copiile criptate din DON\'T CARE. Fiecare dispozitiv păstrează ce are deja; sincronizarea rămâne activă.</string>
-    <string name="nm_psync_delete_confirm">Furnizorii API sincronizați și cheile criptate vor fi șterși din DON\'T CARE. Configurările de pe dispozitivele tale rămân neschimbate.</string>
     <string name="nm_psync_deleted">Furnizorii API sincronizați au fost șterși.</string>
 
     <string name="nm_data_deleted_simple">Înregistrările salvate au fost șterse.</string>

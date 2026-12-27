@@ -7,7 +7,6 @@
     <string name="nm_about_upstream">Basé sur OpenMinis 1.13</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · modifié depuis le 2026-09-24 · source sur GitHub</string>
     <string name="nm_about_trademark">Sans lien avec Meta</string>
-    <string name="nm_about_trademark_detail">Muse est une marque de Meta Platforms, Inc. nanoMuse est un projet de logiciel libre indépendant.</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">Votre agent. Touchez pour changer son nom, son icône ou son style.</string>
@@ -43,7 +42,6 @@
 
     <!-- First conversation: the scripted opening (see dev.dontcare.onboarding) -->
     <string name="nm_intro_hello">Bonjour, je suis DON\'T CARE, l’assistant qui vit sur votre téléphone. Laissez-moi vous décharger de quelques tâches.</string>
-    <string name="nm_intro_how_i_work">Un mot sur ma façon de travailler :\n\n- J’ai mon propre ordinateur (un bac à sable Linux et un navigateur), donc je peux exécuter des commandes, ouvrir des sites et remplir des formulaires.\n- Je peux lire et organiser les fichiers et photos que vous montez pour moi, et m’occuper des rappels et des tâches planifiées.\n- Les autorisations que vous définissez déterminent quand je vous demande de confirmer une action.\n- Vos messages sont envoyés au modèle que vous utilisez. Si la synchronisation est activée, DON\'T CARE synchronise vos conversations entre vos appareils. Vous pouvez la désactiver dans « Contrôle des données ».</string>
     <string name="nm_intro_ask_name">Avant de commencer, comment dois-je vous appeler ?</string>
 
     <!-- First conversation: the name chooser -->
@@ -408,7 +406,6 @@
     <string name="nm_setup_continue">Continuer</string>
     <string name="nm_setup_start">Commencer</string>
     <string name="nm_setup_skip_models">Passer pour l’instant</string>
-    <string name="nm_setup_fine_print">Votre clé reste sur ce téléphone et n’est envoyée qu’au fournisseur que vous avez choisi.</string>
     <string name="nm_setup_learn_more">En savoir plus</string>
     <string name="nm_setup_settings">Réglages</string>
 
@@ -653,7 +650,6 @@
     <string name="nm_pc_none_short">Aucun</string>
     <string name="nm_pc_intro">Dites-le ici, c’est fait sur votre ordinateur : une commande, un fichier, une page dans son navigateur, un coup d’œil à son écran, ou une tâche entière pour le DON\'T CARE qui s’y trouve. Le téléphone pilote l’ordinateur, jamais l’inverse ; chaque approbation se décide ici d’abord.</string>
     <string name="nm_pc_hub_title">Le plus simple : DON\'T CARE Desktop, même compte</string>
-    <string name="nm_pc_hub_body">Installez DON\'T CARE Desktop sur l’ordinateur et connectez-vous avec le compte de ce téléphone ; il apparaît sous Compte → Appareils en quelques secondes.</string>
     <string name="nm_pc_hub_download">Télécharger DON\'T CARE Desktop</string>
     <string name="nm_pc_hub_account">Compte et appareils</string>
     <string name="nm_pc_section_paired">Ordinateurs sur ce compte</string>
@@ -663,7 +659,6 @@
     <string name="nm_pc_last_seen">vu %1$s</string>
     <string name="nm_pc_offline">hors ligne</string>
     <string name="nm_pc_online">en ligne</string>
-    <string name="nm_pc_account_none">Ce téléphone n’est pas encore connecté à DON\'T CARE ; connectez-vous d’abord, puis l’ordinateur avec le même compte.</string>
     <string name="nm_pc_account_hint">Ce téléphone est connecté en tant que %1$s ; l’ordinateur doit se connecter avec le même compte.</string>
     <string name="nm_pc_checking">Vérification…</string>
     <string name="nm_pc_answering">%1$s répond</string>
@@ -693,12 +688,7 @@
     <string name="nm_welcome_tagline">Un agent personnel open source pour chaque appareil que vous possédez.</string>
     <string name="nm_welcome_email">Se connecter (gratuit)</string>
     <string name="nm_welcome_fine_print">Un compte relie vos appareils et porte l’usage gratuit du modèle ; rien n’est facturé. Votre propre clé d’API peut être ajoutée juste après.</string>
-    <string name="nm_setup_source_title">Quel modèle répond ?</string>
-    <string name="nm_setup_source_sub">Votre compte en apporte déjà un. Vous pouvez aussi ajouter votre propre clé d’API et changer à tout moment.</string>
-    <string name="nm_setup_source_cloud">Utiliser le modèle DON\'T CARE</string>
-    <string name="nm_setup_source_cloud_sub">DeepSeek pour le chat et Qwen pour les mains, avec un crédit gratuit par compte payé par le développeur. Rien à configurer.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian et d’autres points de terminaison compatibles OpenAI. La clé reste sur ce téléphone.</string>
-    <string name="nm_setup_source_fine_print">Les deux ne se font pas concurrence : le modèle Cloud reste disponible, et chaque groupe de modèles choisit le sien.</string>
     <string name="nm_setup_password_title">Définir un mot de passe</string>
     <string name="nm_setup_password_sub">Votre compte est prêt. Avec un mot de passe, vos ordinateurs et vos autres téléphones se connectent tout de suite, sans attendre de code.</string>
     <string name="nm_setup_password_set">Définir le mot de passe</string>
@@ -708,7 +698,6 @@
     <string name="nm_welcome_feat_hands">Mains : il utilise votre téléphone</string>
     <string name="nm_welcome_feat_hands_sub">Réserve le train, commande le repas, cherche quelque chose dans une app ; vous regardez, et pouvez l’arrêter à tout moment</string>
     <string name="nm_welcome_feat_reach">Portée : vos ordinateurs, d’ici</string>
-    <string name="nm_welcome_feat_reach_sub">Installez DON\'T CARE Desktop sur un Mac, un PC Windows ou Linux, connectez-vous avec le même compte et donnez-lui du travail depuis le téléphone</string>
     <string name="nm_welcome_notice">DON\'T CARE est un projet communautaire open source sans but lucratif : gratuit, pour toujours. Le modèle vient avec un crédit gratuit payé par le développeur ; ensuite, votre propre clé. Rien n’est vendu ; ce que le relais conserve est dans la politique de confidentialité, et Réglages → Contrôle des données vous appartient.</string>
     <string name="nm_welcome_hands_title">Laissez-le utiliser votre téléphone</string>
     <string name="nm_welcome_hands_sub">Avec deux permissions, il peut ouvrir des apps, toucher et saisir pour vous. Une capsule avec chaque étape et un bouton Stop reste à l’écran ; les connexions, mots de passe et codes restent toujours à vous.</string>
@@ -716,8 +705,6 @@
     <string name="nm_welcome_skip">Passer pour l’instant</string>
     <string name="nm_welcome_hands_fine_print">Tout le reste fonctionne sans. Elles se trouvent sous Réglages → Mains quand vous les voulez.</string>
     <string name="nm_welcome_meet_fine_print">Avant tout ce qu’il ne peut pas défaire (supprimer, envoyer, payer) il s’arrête et vous demande d’abord.</string>
-    <string name="nm_cloud_signin_title">Commencer avec DON\'T CARE</string>
-    <string name="nm_cloud_signin_subtitle">Un code sur votre téléphone ou dans votre boîte mail, ou votre mot de passe, une fois défini.</string>
     <string name="nm_cloud_mode_code">Avec un code</string>
     <string name="nm_cloud_mode_password">Avec un mot de passe</string>
     <string name="nm_cloud_password">Mot de passe</string>
@@ -741,7 +728,6 @@
     <string name="nm_cloud_server_https">Utilise https pour un serveur hors de ton propre réseau. http convient pour une adresse privée (10.x, 192.168.x, 172.16-31.x, localhost, un nom .local ou .ts.net).</string>
     <string name="nm_lan_only_https">Le http:// en clair ne fonctionne que pour les adresses de votre propre réseau (10.x, 172.16-31.x, 192.168.x, noms .local) ; utilisez https:// pour %1$s.</string>
     <string name="nm_cloud_server_unreachable">Aucun relais n’a répondu à %1$s. Vérifie l’adresse et que le relais tourne.</string>
-    <string name="nm_cloud_server_default">Revenir à DON\'T CARE</string>
     <string name="nm_cloud_server_row">Serveur</string>
     <string name="nm_cloud_server_change">Changer</string>
     <string name="nm_cloud_server_change_confirm">La clé de ce téléphone appartient au serveur actuel. Déconnecte-toi ici d’abord, puis connecte-toi à l’autre serveur depuis l’écran de connexion.</string>
@@ -750,7 +736,6 @@
     <string name="nm_cloud_sms_region">Les codes par SMS n’atteignent que les numéros de Chine continentale. Utilise plutôt une adresse e-mail.</string>
     <string name="nm_cloud_fine_print">Le relais conserve un identifiant de compte, un identifiant masqué, des compteurs d’usage et le nom et l’apparence de votre agent ; le reste, et ce que vous pouvez désactiver, est dans la politique de confidentialité.</string>
     <string name="nm_cloud_not_signed_in">Non connecté</string>
-    <string name="nm_cloud_not_signed_in_sub">Connectez-vous avec un numéro de téléphone ou un e-mail pour un crédit gratuit. Vos propres fournisseurs restent tels quels.</string>
     <string name="nm_cloud_sign_in">Se connecter</string>
     <string name="nm_cloud_channel_phone">Numéro de téléphone</string>
     <string name="nm_cloud_channel_email">E-mail</string>
@@ -762,13 +747,9 @@
     <string name="nm_cloud_used_today_open">Aujourd’hui %1$s</string>
     <string name="nm_cloud_refresh">Actualiser le solde</string>
     <string name="nm_cloud_refreshing">Actualisation…</string>
-    <string name="nm_cloud_how_it_works">DON\'T CARE est un fournisseur ordinaire dans cette app : ses modèles sont listés sous Fournisseurs et peuvent se mêler aux vôtres dans un groupe de modèles.</string>
     <string name="nm_cloud_open_provider">Réglages du fournisseur</string>
     <string name="nm_cloud_sign_out">Se déconnecter</string>
-    <string name="nm_cloud_sign_out_sub">La clé de ce téléphone est révoquée et le fournisseur Cloud retiré ; le crédit reste sur votre compte.</string>
-    <string name="nm_cloud_sign_out_confirm">Le fournisseur DON\'T CARE et ses modèles seront retirés de ce téléphone.</string>
     <string name="nm_cloud_row_remaining">%1$s restants</string>
-    <string name="nm_cloud_row_sign_in">Se connecter</string>
     <string name="nm_cloud_err_bad_identifier">Cela ne ressemble pas à une adresse e-mail.</string>
     <string name="nm_cloud_err_code_wrong">Code incorrect.</string>
     <string name="nm_cloud_err_code_expired">Ce code a expiré ; envoyez-en un nouveau.</string>
@@ -780,11 +761,7 @@
     <string name="nm_cloud_err_account_deleted">Ce compte a été supprimé. Reconnectez-vous pour en commencer un nouveau.</string>
     <string name="nm_cloud_err_out_of_tokens">Le crédit est épuisé.</string>
     <string name="nm_cloud_err_daily_cap">Le quota de jetons du jour est épuisé ; il revient demain.</string>
-    <string name="nm_cloud_err_allowance">Le crédit gratuit est épuisé. Invitez un ami (+¥%1$s pour chacun de vous) ou ajoutez votre propre clé sous Réglages → Fournisseurs ; Alibaba Cloud Bailian est le plus rapide.</string>
-    <string name="nm_cloud_err_allowance_abroad">Le crédit gratuit est épuisé. Invitez un ami (+¥%1$s pour chacun de vous) ou ajoutez votre propre clé sous Réglages → Fournisseurs ; OpenRouter est le plus rapide : un compte, une clé, paiement à l’usage.</string>
-    <string name="nm_cloud_warn_line">Le crédit gratuit est presque épuisé : ¥%1$s sur ¥%2$s restants. Invitez un ami (+¥%3$s pour chacun de vous) ou ajoutez votre propre clé, les deux sous Compte.</string>
     <string name="nm_cloud_err_rate_limited">Trop de requêtes à la fois. Un instant.</string>
-    <string name="nm_cloud_err_unreachable">Impossible de joindre DON\'T CARE. Vérifiez la connexion.</string>
     <string name="nm_cloud_err_generic">Quelque chose n’a pas marché.</string>
     <string name="nm_cloud_err_bad_credentials">E-mail ou mot de passe incorrect.</string>
     <string name="nm_cloud_err_no_password">Ce compte n’a pas encore de mot de passe. Connectez-vous avec un code, puis définissez-en un sous Compte.</string>
@@ -800,10 +777,6 @@
     <string name="nm_cloud_err_content_rejected">Le contrôle de contenu du fournisseur du modèle a refusé cette demande. Essayez d\'autres mots ou, si cela se répète, ouvrez une nouvelle discussion : les mots en cause peuvent se trouver plus haut dans la conversation.</string>
     <string name="nm_cloud_err_provider_busy">Le fournisseur du modèle est occupé en ce moment. Réessayez dans un instant.</string>
     <string name="nm_cloud_err_provider_busy_wait">Le fournisseur du modèle est occupé en ce moment. Réessayez dans %1$s.</string>
-    <string name="nm_cloud_err_model_not_offered">DON\'T CARE ne propose plus ce modèle. Choisissez-en un autre dans Réglages → DON\'T CARE.</string>
-    <string name="nm_cloud_err_relay_down">DON\'T CARE n’a pas répondu. Réessayez dans un instant.</string>
-    <string name="nm_cloud_err_allowance_paused">Le crédit gratuit est suspendu sur ce relais pour le moment, il n’est pas épuisé. Ajoutez votre propre clé ou connectez-vous avec un abonnement que vous payez déjà, dans Réglages → DON\'T CARE. Votre connexion, vos appareils et le reste du crédit restent tels quels.</string>
-    <string name="nm_cloud_err_service_paused">DON\'T CARE est mis en pause par son opérateur pour le moment ; votre connexion et vos données sont conservées. Réessayez plus tard.</string>
     <string name="nm_cloud_err_sync_paused">La synchronisation des conversations est suspendue sur ce relais pour le moment ; ce qui est stocké est conservé, et vos appareils continuent de fonctionner chacun de leur côté.</string>
     <string name="nm_cloud_err_hub_paused">La liaison entre appareils est suspendue sur ce relais pour le moment ; chaque appareil continue de fonctionner de son côté.</string>
     <string name="nm_refusal_relay_says">Le relais dit : %1$s</string>
@@ -890,7 +863,6 @@
     <string name="nm_data_title">Contrôle des données</string>
     <string name="nm_data_improve">Aider à améliorer les modèles d’IA de DON\'T CARE</string>
     <string name="nm_data_why">Tant que c’est activé, le texte de ces discussions (ce que vous avez écrit, ce que le modèle a répondu et les outils qu’il a choisi d’appeler) rejoint aussi le jeu d’entraînement du modèle ouvert de la communauté : sans votre mémoire ni SOUL (l’invite système), sans ce que les outils ont renvoyé, sans images et sans qui vous êtes. Désactivé, plus rien ne s’y ajoute ; l’historique lui-même reste jusqu’à ce que vous le supprimiez. Les tours avec votre propre clé sont dans l’historique, jamais dans le jeu d’entraînement.</string>
-    <string name="nm_data_record_why">DON\'T CARE conserve en entier chaque tour de vos discussions avec ses modèles comme historique de votre compte : ce qui a été envoyé au modèle, ce qu’il a répondu, les outils et ce qu’ils ont renvoyé, les images sous forme de fichiers. À partir de l’application 1.0.7, les tours répondus avec votre propre clé s’y ajoutent aussi. Ce sont vos données : seuls vos appareils et la personne qui fait tourner le relais peuvent les lire.</string>
     <string name="nm_data_record_held">L’historique contient %1$d tours de ce compte (%2$d avec vos propres clés), avec %3$d images.</string>
     <string name="nm_data_record_empty">L’historique ne contient encore rien de ce compte.</string>
     <string name="nm_data_record_keep_days">Ce relais conserve un tour pendant %1$d jours.</string>
@@ -904,7 +876,6 @@
     <string name="nm_data_delete_sub">Supprime l’historique des discussions de ce compte et chaque tour d’entraînement conservé, que l’interrupteur soit activé ou non. Désactiver l’interrupteur garde ce qui a été conservé jusqu’à ce que vous le supprimiez ici.</string>
     <string name="nm_data_delete_confirm">L’historique de vos discussions et les tours d’entraînement conservés sont supprimés du serveur. Cette action est irréversible.</string>
     <string name="nm_data_deleted">Supprimé : %1$d tours de l’historique, %2$d fichiers, %3$d tours d’entraînement.</string>
-    <string name="nm_data_sign_in">Connectez-vous à DON\'T CARE pour l’utiliser.</string>
     <string name="nm_data_privacy">Politique de confidentialité</string>
     <string name="nm_data_status_on">Activé</string>
     <string name="nm_data_status_off">Désactivé</string>
@@ -992,7 +963,6 @@
     <string name="nm_hub_channel">Messages de vos appareils</string>
     <string name="nm_hub_service_channel">Connecté à vos appareils</string>
     <string name="nm_hub_service_title">DON\'T CARE · joignable depuis vos appareils</string>
-    <string name="nm_hub_service_connecting">Connexion à DON\'T CARE…</string>
     <string name="nm_hub_service_alone">Aucun autre appareil n’est en ligne pour le moment</string>
     <plurals name="nm_hub_service_devices">
         <item quantity="one">%d appareil en ligne</item>
@@ -1095,13 +1065,10 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">Synchroniser les conversations entre mes appareils</string>
-    <string name="nm_sync_caption">Le texte de vos discussions est conservé sur DON\'T CARE pour que chaque appareil montre les mêmes conversations. Les fichiers et images restent sur l’appareil où ils ont été créés.</string>
     <string name="nm_sync_sign_in">Se connecter pour synchroniser</string>
     <string name="nm_sync_on_toast">Activé. Les conversations de ce téléphone sont en cours d’envoi.</string>
     <string name="nm_sync_off_toast">Désactivé. Ce qui était conservé a été supprimé.</string>
     <string name="nm_sync_delete">Supprimer les conversations synchronisées</string>
-    <string name="nm_sync_delete_sub">Supprime le texte de vos conversations de DON\'T CARE. Chaque appareil garde ce qu’il a déjà ; la synchronisation reste activée.</string>
-    <string name="nm_sync_delete_confirm">Les conversations conservées sur DON\'T CARE sont supprimées. Les discussions sur vos appareils restent telles quelles.</string>
     <string name="nm_sync_deleted">Conversations synchronisées supprimées.</string>
     <string name="nm_sync_from">De %1$s</string>
     <string name="nm_sync_attachment_note">[Pièce jointe %1$s, reste sur l’appareil où elle a été créée]</string>
@@ -1170,7 +1137,6 @@
     <string name="nm_ways_devices">Appareils</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Modèles</string>
-    <string name="nm_models_intro">Quel modèle fait quoi. Chaque ligne ouvre un sélecteur ; DON\'T CARE et les fournisseurs que vous avez ajoutés y apparaissent avec les modèles qui conviennent.</string>
     <string name="nm_models_chat_title">Chat</string>
     <string name="nm_models_chat_sub">Le modèle qui parle avec vous.</string>
     <string name="nm_models_hands_title">Manipuler l’écran</string>
@@ -1182,19 +1148,12 @@
     <string name="nm_models_chat_applies">S’applique à la discussion principale et aux nouvelles discussions ; une discussion secondaire garde son modèle.</string>
     <string name="nm_models_media_more">Plus d’options pour les images et les clips</string>
     <string name="nm_models_media_more_sub">Saisir un nom de modèle, voir ce qui s’arrête sans chaque modèle, ou revérifier quels modèles vidéo une clé peut utiliser.</string>
-    <string name="nm_models_cloud_switch">Utiliser les modèles DON\'T CARE</string>
-    <string name="nm_models_cloud_on_sub">DON\'T CARE est l’une des sources des lignes ci-dessous ; ce qui y tourne est décompté de votre quota.</string>
-    <string name="nm_models_cloud_off_sub">Désactivé : rien ne tourne sur DON\'T CARE sauf si vous touchez \"Utiliser DON\'T CARE cette fois\". Vous restez connecté pour la synchronisation et vos appareils.</string>
-    <string name="nm_models_cloud_off_refused">Ajoutez d’abord un fournisseur à vous ; DON\'T CARE désactivé, rien d’autre ne pourrait répondre.</string>
     <string name="nm_chat_no_model">Aucun modèle ne peut répondre pour le moment. Choisissez-en un dans Réglages › Modèles.</string>
-    <string name="nm_cloud_provider_no_delete">Ce fournisseur est votre compte DON\'T CARE. Désactivez-le ci-dessus pour ne plus utiliser ses modèles ; pour vous déconnecter, ouvrez Réglages › DON\'T CARE.</string>
-    <string name="nm_welcome_own_key">Utiliser plutôt ma propre clé d’API</string>
     <string name="nm_useit_title">L’utiliser pour</string>
     <string name="nm_useit_body_signed_out">Choisissez ce que cette clé doit prendre en charge.</string>
     <string name="nm_useit_use">L’utiliser</string>
     <string name="nm_useit_not_now">Pas maintenant</string>
     <string name="nm_useit_footnote">Vous pouvez changer cela à tout moment dans Réglages › Modèles.</string>
-    <string name="nm_retry_on_cloud">Utiliser DON\'T CARE cette fois</string>
     <string name="nm_hands_why_chat_provider">le modèle par défaut des mains de votre fournisseur de chat</string>
     <string name="nm_models_auto">Automatique</string>
     <string name="nm_models_auto_currently">Actuellement %1$s</string>
@@ -1521,16 +1480,11 @@
     <string name="nm_voice_input_button_title">Bouton de saisie vocale intégré</string>
     <string name="nm_voice_input_button_sub">Désactivé par défaut ; utilisez la dictée du clavier pour transcrire votre voix ou activez-le pour ouvrir le panneau vocal intégré</string>
     <string name="nm_psync_title">Synchroniser les fournisseurs API entre mes appareils</string>
-    <string name="nm_psync_caption">Vos adresses API, modèles et clés sont chiffrés au repos en AES-256-GCM sur DON\'T CARE afin que chaque appareil connecté les partage. Les adresses locales et connexions OAuth restent sur cet appareil.</string>
     <string name="nm_psync_sign_in">Connectez-vous pour synchroniser.</string>
     <string name="nm_psync_kept">%1$d synchronisés pour le moment.</string>
     <string name="nm_psync_on_toast">Activé. Vos fournisseurs API sont en cours de synchronisation.</string>
-    <string name="nm_psync_off_toast">Désactivé. Les fournisseurs synchronisés ont été supprimés de DON\'T CARE.</string>
-    <string name="nm_psync_off_confirm">La désactivation supprime immédiatement tous les fournisseurs synchronisés de DON\'T CARE. Les configurations locales sont conservées.</string>
     <string name="nm_psync_turn_off">Désactiver</string>
     <string name="nm_psync_delete">Supprimer les fournisseurs API synchronisés</string>
-    <string name="nm_psync_delete_sub">Supprime les copies chiffrées de DON\'T CARE. Chaque appareil conserve sa configuration; la synchronisation reste active.</string>
-    <string name="nm_psync_delete_confirm">Les fournisseurs API synchronisés et les clés chiffrées seront supprimés de DON\'T CARE. Les paramètres de vos appareils restent intacts.</string>
     <string name="nm_psync_deleted">Fournisseurs API synchronisés supprimés.</string>
 
     <string name="nm_data_deleted_simple">Enregistrements sauvegardés supprimés.</string>

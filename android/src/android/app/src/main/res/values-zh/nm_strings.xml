@@ -6,7 +6,6 @@
     <string name="nm_about_upstream">基于 OpenMinis 1.13</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · 自 2026-09-24 起修改 · 源码在 GitHub</string>
     <string name="nm_about_trademark">与 Meta 无关</string>
-    <string name="nm_about_trademark_detail">Muse 是 Meta Platforms, Inc. 的商标。nanoMuse 是独立的自由软件项目。</string>
 
     <!-- 聊天页头部 -->
     <string name="nm_avatar_content_description">你的助理。点一下可以改名字、图标和风格。</string>
@@ -40,7 +39,6 @@
 
     <!-- 第一次对话：开场白 -->
     <string name="nm_intro_hello">你好，我是 DON\'T CARE，住在你手机里的私人助理。让我替你分担几件事。</string>
-    <string name="nm_intro_how_i_work">先说说我怎么工作：\n\n- 我有自己的电脑，一个 Linux 沙盒和一个浏览器，能跑命令、打开网页、填表单。\n- 你挂载给我的文件和相册，我能读、能整理；提醒和定时任务也可以交给我。\n- 我会按你的权限设置，在需要时请你确认。\n- 对话会发给你使用的模型。开启对话同步后，DON\'T CARE 也会将对话同步到其他设备。你可以在「数据控制」里关闭同步。</string>
     <string name="nm_intro_ask_name">开始之前，我该怎么称呼你？</string>
 
     <!-- 第一次对话：起名卡 -->
@@ -397,7 +395,6 @@
     <string name="nm_setup_continue">继续</string>
     <string name="nm_setup_start">开始</string>
     <string name="nm_setup_skip_models">先跳过</string>
-    <string name="nm_setup_fine_print">你的 key 只保存在这台手机上，只会发给你选择的服务商。</string>
     <string name="nm_setup_learn_more">了解更多</string>
     <string name="nm_setup_settings">设置</string>
 
@@ -636,7 +633,6 @@
     <string name="nm_pc_none_short">无</string>
     <string name="nm_pc_intro">手机上说一句，电脑上就做：一条命令、一个文件、浏览器里的一个页面、看一眼它的屏幕，或者把整件事交给那边的 DON\'T CARE。只有手机操作电脑，反过来不行；每一次审批都先在这里决定。</string>
     <string name="nm_pc_hub_title">最简单的办法：装桌面版，登同一个账号</string>
-    <string name="nm_pc_hub_body">在电脑上安装 DON\'T CARE 桌面版，用这台手机的账号登录；几秒钟后它就出现在「账号 → 设备」里。</string>
     <string name="nm_pc_hub_download">获取 DON\'T CARE 桌面版</string>
     <string name="nm_pc_hub_account">账号与设备</string>
     <string name="nm_pc_section_paired">这个账号下的电脑</string>
@@ -646,7 +642,6 @@
     <string name="nm_pc_last_seen">上次 %1$s</string>
     <string name="nm_pc_offline">离线</string>
     <string name="nm_pc_online">在线</string>
-    <string name="nm_pc_account_none">这台手机还没登录 DON\'T CARE；先登录，电脑上再登同一个账号。</string>
     <string name="nm_pc_account_hint">这台手机登录的是 %1$s，电脑上要登同一个账号。</string>
     <string name="nm_pc_checking">正在检查…</string>
     <string name="nm_pc_answering">%1$s 在线</string>
@@ -674,12 +669,7 @@
     <string name="nm_welcome_tagline">一个开源的个人智能体，装在你的每一台设备上。</string>
     <string name="nm_welcome_email">登录，免费开始</string>
     <string name="nm_welcome_fine_print">一个账号连起你的几台设备，也承载免费的模型额度；不收费。登录之后随时可以改用自己的 API key。</string>
-    <string name="nm_setup_source_title">让哪个模型来回答？</string>
-    <string name="nm_setup_source_sub">你的账号已经自带了一个。也可以加上自己的 API key，随时切换。</string>
-    <string name="nm_setup_source_cloud">用 DON\'T CARE 的模型</string>
-    <string name="nm_setup_source_cloud_sub">对话用 DeepSeek，动手用 Qwen；每个账号都有一份由开发者承担的免费额度，不用配置。</string>
     <string name="nm_setup_source_own_sub">OpenAI、Anthropic、DeepSeek、百炼等兼容 OpenAI 接口的服务。key 只留在这台手机上。</string>
-    <string name="nm_setup_source_fine_print">两种方式不冲突：Cloud 模型始终可用，每个模型组各选各的。</string>
     <string name="nm_setup_password_title">设一个密码</string>
     <string name="nm_setup_password_sub">账号已登录。设了密码，电脑和其他手机就能直接登录，不用再等验证码。</string>
     <string name="nm_setup_password_set">设置密码</string>
@@ -689,7 +679,6 @@
     <string name="nm_welcome_feat_hands">Hands：替你操作手机</string>
     <string name="nm_welcome_feat_hands_sub">订车票、点外卖、在应用里查东西；你全程看着，随时可以停</string>
     <string name="nm_welcome_feat_reach">Reach：从手机使用你的电脑</string>
-    <string name="nm_welcome_feat_reach_sub">在 Mac、Windows 或 Linux 电脑上装好 DON\'T CARE 桌面版，用同一个账号登录，就能在手机上派活给它</string>
     <string name="nm_welcome_notice">DON\'T CARE 是非营利的开源社区项目，永久免费。模型自带一份由开发者承担的免费额度，用完换自己的 key。数据不会出售；服务器保存什么写在隐私政策里，「设置 → 数据控制」由你决定。</string>
     <string name="nm_welcome_hands_title">让它替你操作手机</string>
     <string name="nm_welcome_hands_sub">开启两项权限后，它就能替你打开应用、点按和输入。屏幕上始终有显示当前步骤和「停止」的胶囊；登录、密码和验证码永远由你自己来。</string>
@@ -697,8 +686,6 @@
     <string name="nm_welcome_skip">暂时跳过</string>
     <string name="nm_welcome_hands_fine_print">不开也不影响其他功能。之后随时可以在「设置 → Hands」里开启。</string>
     <string name="nm_welcome_meet_fine_print">凡是无法撤回的事（删除、发送、付款）它都会先停下来问你。</string>
-    <string name="nm_cloud_signin_title">用 DON\'T CARE 开始</string>
-    <string name="nm_cloud_signin_subtitle">手机号或邮箱收一个验证码；设过密码的话也可以直接用密码。</string>
     <string name="nm_cloud_mode_code">验证码登录</string>
     <string name="nm_cloud_mode_password">密码登录</string>
     <string name="nm_cloud_password">密码</string>
@@ -721,7 +708,6 @@
     <string name="nm_cloud_server_https">本机网络之外的服务器请用 https。内网地址（10.x、192.168.x、172.16-31.x、localhost、.local 或 .ts.net 域名）可以用 http。</string>
     <string name="nm_lan_only_https">明文 http:// 只能用于你自己网络里的地址（10.x、172.16-31.x、192.168.x、.local 名字）；%1$s 请用 https://。</string>
     <string name="nm_cloud_server_unreachable">%1$s 没有中继服务响应。请检查地址，并确认服务已经在运行。</string>
-    <string name="nm_cloud_server_default">改回 DON\'T CARE</string>
     <string name="nm_cloud_server_row">服务器</string>
     <string name="nm_cloud_server_change">更换</string>
     <string name="nm_cloud_server_change_confirm">这台手机的密钥属于当前服务器。请先在这里退出登录，再到登录页登录另一个服务器。</string>
@@ -729,7 +715,6 @@
     <string name="nm_cloud_sms_region">短信验证码只能发到中国大陆手机号。请改用邮箱。</string>
     <string name="nm_cloud_fine_print">服务器保存账号 id、打码后的手机号或邮箱、用量，以及你的智能体的名字和形象；其余保存什么、哪些由你决定，见隐私政策。</string>
     <string name="nm_cloud_not_signed_in">尚未登录</string>
-    <string name="nm_cloud_not_signed_in_sub">用手机号或邮箱登录，送一份免费额度。你自己添加的服务商不受影响。</string>
     <string name="nm_cloud_sign_in">登录</string>
     <string name="nm_cloud_channel_phone">手机号</string>
     <string name="nm_cloud_channel_email">邮箱</string>
@@ -741,13 +726,9 @@
     <string name="nm_cloud_used_today_open">今天已用 %1$s</string>
     <string name="nm_cloud_refresh">刷新余额</string>
     <string name="nm_cloud_refreshing">正在刷新…</string>
-    <string name="nm_cloud_how_it_works">DON\'T CARE 在这个应用里就是一个普通的服务商：它的模型列在「服务商」里，也可以和你自己的模型放进同一个模型组。</string>
     <string name="nm_cloud_open_provider">服务商设置</string>
     <string name="nm_cloud_sign_out">退出登录</string>
-    <string name="nm_cloud_sign_out_sub">作废这台手机的 key 并移除这个服务商；额度跟着账号，下次登录还在。</string>
-    <string name="nm_cloud_sign_out_confirm">会从这台手机上移除 DON\'T CARE 这个服务商和它的模型。</string>
     <string name="nm_cloud_row_remaining">剩余 %1$s</string>
-    <string name="nm_cloud_row_sign_in">登录</string>
     <string name="nm_cloud_err_bad_identifier">这看起来不是邮箱地址。</string>
     <string name="nm_cloud_err_code_wrong">验证码不对。</string>
     <string name="nm_cloud_err_code_expired">验证码已过期，请重新发送。</string>
@@ -759,11 +740,7 @@
     <string name="nm_cloud_err_account_deleted">这个账号已删除。重新登录会建立一个新账号。</string>
     <string name="nm_cloud_err_out_of_tokens">额度用完了。</string>
     <string name="nm_cloud_err_daily_cap">今天的 token 配额用完了，明天恢复。</string>
-    <string name="nm_cloud_err_allowance">免费额度已用完。邀请一位新用户（你和对方各 +¥%1$s），或在 设置 → 服务商 里添加自己的 key，推荐阿里云百炼。</string>
-    <string name="nm_cloud_err_allowance_abroad">免费额度已用完。邀请一位新用户（你和对方各 +¥%1$s），或在 设置 → 服务商 里添加自己的 key，海外推荐 OpenRouter：一个账号一把 key，按量付费。</string>
-    <string name="nm_cloud_warn_line">免费额度快用完了：还剩 ¥%1$s（共 ¥%2$s）。邀请一位新用户（你和对方各 +¥%3$s），或换成自己的 key，都在「账号」里。</string>
     <string name="nm_cloud_err_rate_limited">请求太快了，稍等一下。</string>
-    <string name="nm_cloud_err_unreachable">连不上 DON\'T CARE，请检查网络。</string>
     <string name="nm_cloud_err_generic">出了点问题。</string>
     <string name="nm_cloud_err_bad_credentials">邮箱或密码不对。</string>
     <string name="nm_cloud_err_no_password">这个账号还没有设置密码。先用验证码登录，再到「账号」里设置。</string>
@@ -779,10 +756,6 @@
     <string name="nm_cloud_err_content_rejected">模型服务商的内容审核没有放行这次请求。换个说法试试；如果反复出现，就新开一个对话，被拦下的可能是对话里更早的内容。</string>
     <string name="nm_cloud_err_provider_busy">模型服务商现在很忙，稍后再试。</string>
     <string name="nm_cloud_err_provider_busy_wait">模型服务商现在很忙，请在 %1$s 后再试。</string>
-    <string name="nm_cloud_err_model_not_offered">DON\'T CARE 不再提供这个模型。到「设置 → DON\'T CARE」换一个。</string>
-    <string name="nm_cloud_err_relay_down">DON\'T CARE 没有响应，稍后再试。</string>
-    <string name="nm_cloud_err_allowance_paused">这台中继暂时停发了免费额度，不是用完了。到「设置 → DON\'T CARE」添加自己的密钥，或用已付费的订阅登录。登录、多设备和剩余额度都原样保留。</string>
-    <string name="nm_cloud_err_service_paused">DON\'T CARE 被运营者暂停了，登录和数据都保留着。稍后再试。</string>
     <string name="nm_cloud_err_sync_paused">这台中继暂时停了对话同步，已存的内容保留，各设备可以各自继续用。</string>
     <string name="nm_cloud_err_hub_paused">这台中继暂时停了设备互联，各设备可以各自继续用。</string>
     <string name="nm_refusal_relay_says">中继说：%1$s</string>
@@ -853,7 +826,6 @@
     <string name="nm_data_off_confirm">关闭后，你的免费额度将从不限额恢复为标准限额（可用完为止），之后可随时重新开启。确定要关闭吗？</string>
     <string name="nm_data_off_action">仍要关闭</string>
     <string name="nm_data_keep_on">保持开启</string>
-    <string name="nm_data_record_why">DON\'T CARE 会把你和它的模型的每一轮对话完整保存为你账号的记录：发给模型的内容、它的回答、工具和工具返回的内容，图片作为文件保存。1.0.7 起的 App 还会把用自己 key 回答的对话补进来。这是你的数据，只有你的设备和运行中继的人能读。</string>
     <string name="nm_data_record_held">记录里有这个账号的 %1$d 轮对话（其中 %2$d 轮用的是你自己的 key），图片 %3$d 张。</string>
     <string name="nm_data_record_empty">记录里还没有这个账号的内容。</string>
     <string name="nm_data_record_keep_days">这个中继保留 %1$d 天。</string>
@@ -868,7 +840,6 @@
     <string name="nm_data_delete_confirm">你的已保存记录会从服务器上删除，不可恢复。</string>
     <string name="nm_data_deleted">已删除：记录 %1$d 轮、文件 %2$d 个、训练轮次 %3$d 轮。</string>
     <string name="nm_data_deleted_simple">已删除已保存的记录。</string>
-    <string name="nm_data_sign_in">登录 DON\'T CARE 后可用。</string>
     <string name="nm_data_privacy">隐私政策</string>
     <string name="nm_data_status_on">开</string>
     <string name="nm_data_status_off">关</string>
@@ -953,7 +924,6 @@
     <string name="nm_hub_channel">来自你其他设备的消息</string>
     <string name="nm_hub_service_channel">与你的设备保持连接</string>
     <string name="nm_hub_service_title">DON\'T CARE · 你的其他设备可以找到这台手机</string>
-    <string name="nm_hub_service_connecting">正在连接 DON\'T CARE…</string>
     <string name="nm_hub_service_alone">目前没有其他设备在线</string>
     <plurals name="nm_hub_service_devices">
         <item quantity="other">%d 台设备在线</item>
@@ -1052,15 +1022,12 @@
 
     <!-- 账号各设备之间的对话同步（契约 C7） -->
     <string name="nm_sync_title">在我的设备之间同步对话</string>
-    <string name="nm_sync_caption">对话记录会通过 DON\'T CARE 在你的各台设备间同步。</string>
     <string name="nm_sync_media_title">同步图片与媒体文件</string>
     <string name="nm_sync_media_sub">默认开启。在设备间同步会话中的图片、截图和音视频文件；关闭后仅同步文字和文件名。</string>
     <string name="nm_sync_sign_in">登录后可同步</string>
     <string name="nm_sync_on_toast">已开启。正在发送这台手机上的对话。</string>
     <string name="nm_sync_off_toast">已关闭。云端保存的内容已删除。</string>
     <string name="nm_sync_delete">删除已同步的对话</string>
-    <string name="nm_sync_delete_sub">从 DON\'T CARE 删除对话文字。各设备上已有的对话保留，同步保持开启。</string>
-    <string name="nm_sync_delete_confirm">保存在 DON\'T CARE 的对话会被删除。各设备上的聊天保持原样。</string>
     <string name="nm_sync_deleted">已删除同步的对话。</string>
     <string name="nm_sync_from">来自 %1$s</string>
     <string name="nm_sync_attachment_note">[附件 %1$s，只留在产生它的设备上]</string>
@@ -1149,7 +1116,6 @@
     <string name="nm_ways_devices">设备</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">模型</string>
-    <string name="nm_models_intro">哪个模型做哪件事。每一行都会打开一个选择页；DON\'T CARE 和你添加的服务商会连同合适的模型一起列在那里。</string>
     <string name="nm_models_chat_title">对话</string>
     <string name="nm_models_chat_sub">和你说话的模型。</string>
     <string name="nm_models_hands_title">操作屏幕</string>
@@ -1161,19 +1127,12 @@
     <string name="nm_models_chat_applies">对主要聊天和新对话生效；旁聊保留自己的模型。</string>
     <string name="nm_models_media_more">更多图片和视频选项</string>
     <string name="nm_models_media_more_sub">手动输入模型名、查看缺了哪个模型会停下什么，或重新检查一把 key 能用哪些视频模型。</string>
-    <string name="nm_models_cloud_switch">使用 DON\'T CARE 模型</string>
-    <string name="nm_models_cloud_on_sub">DON\'T CARE 是下面各项的来源之一，在它上面运行的内容计入你的额度。</string>
-    <string name="nm_models_cloud_off_sub">关闭后，除非你点「这次改用 DON\'T CARE」，否则不会有任何内容在 DON\'T CARE 上运行。账号保持登录，用于同步和你的设备。</string>
-    <string name="nm_models_cloud_off_refused">先添加一个自己的服务商；关掉 DON\'T CARE 后没有别的模型能回答。</string>
     <string name="nm_chat_no_model">现在没有能回答的模型。请在「设置 › 模型」里选一个。</string>
-    <string name="nm_cloud_provider_no_delete">这个服务商就是你的 DON\'T CARE 账号。要停用它的模型，请在上面关闭开关；要退出登录，请打开「设置 › DON\'T CARE」。</string>
-    <string name="nm_welcome_own_key">改用自己的 API key</string>
     <string name="nm_useit_title">用它来做什么</string>
     <string name="nm_useit_body_signed_out">选这把 key 负责哪些事。</string>
     <string name="nm_useit_use">就这样</string>
     <string name="nm_useit_not_now">暂不</string>
     <string name="nm_useit_footnote">以后可以在 设置 › 模型 里改。</string>
-    <string name="nm_retry_on_cloud">这次改用 DON\'T CARE</string>
     <string name="nm_hands_why_chat_provider">你对话服务商的动手默认模型</string>
     <string name="nm_models_auto">自动</string>
     <string name="nm_models_auto_currently">当前为 %1$s</string>
@@ -1504,16 +1463,11 @@
     <string name="nm_composer_send">发送</string>
     <string name="nm_composer_enqueue">加入队列</string>
     <string name="nm_psync_title">在我的设备之间同步 API 服务商</string>
-    <string name="nm_psync_caption">你的 API 服务商地址、模型列表与密钥会以 AES-256-GCM 加密保存在 DON\'T CARE，以便所有登录设备共享。本机回环地址与 OAuth 登录仅留在本机。</string>
     <string name="nm_psync_sign_in">登录后即可同步。</string>
     <string name="nm_psync_kept">目前已同步 %1$d 个。</string>
     <string name="nm_psync_on_toast">已开启，正在同步你的 API 服务商。</string>
-    <string name="nm_psync_off_toast">已关闭，已同步的 API 服务商已从 DON\'T CARE 删除。</string>
-    <string name="nm_psync_off_confirm">关闭后会立即从 DON\'T CARE 删除所有已同步的 API 服务商，每台设备本地的配置保留。</string>
     <string name="nm_psync_turn_off">关闭</string>
     <string name="nm_psync_delete">删除已同步的 API 服务商</string>
-    <string name="nm_psync_delete_sub">从 DON\'T CARE 删除已加密的 API 服务商副本，每台设备本地配置保留，同步开关保持开启。</string>
-    <string name="nm_psync_delete_confirm">已同步的 API 服务商与加密密钥将从 DON\'T CARE 删除，你设备上的本地配置保持不变。</string>
     <string name="nm_psync_deleted">已删除已同步的 API 服务商。</string>
     <string name="nm_version_downloading">正在下载更新（%1$d%%）…</string>
     <string name="nm_version_verifying">正在校验安装包…</string>

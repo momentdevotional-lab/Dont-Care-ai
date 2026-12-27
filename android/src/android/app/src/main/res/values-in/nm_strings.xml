@@ -7,7 +7,6 @@
     <string name="nm_about_upstream">Berbasis OpenMinis 1.13</string>
     <string name="nm_about_upstream_detail">GPL-3.0 · dimodifikasi sejak 2026-09-24 · sumber di GitHub</string>
     <string name="nm_about_trademark">Tidak berafiliasi dengan Meta</string>
-    <string name="nm_about_trademark_detail">Muse adalah merek dagang Meta Platforms, Inc. nanoMuse adalah proyek perangkat lunak bebas yang independen.</string>
 
     <!-- Chat header -->
     <string name="nm_avatar_content_description">Agenmu. Ketuk untuk mengganti nama, ikon atau gayanya.</string>
@@ -41,7 +40,6 @@
 
     <!-- First conversation: the scripted opening (see dev.dontcare.onboarding) -->
     <string name="nm_intro_hello">Hai, aku DON\'T CARE, asisten yang tinggal di ponselmu. Biar aku bantu ringankan beberapa urusanmu.</string>
-    <string name="nm_intro_how_i_work">Sedikit tentang cara kerjaku:\n\n- Aku punya komputer sendiri (sandbox Linux dan browser), jadi aku bisa menjalankan perintah, membuka situs web dan mengisi formulir.\n- Aku bisa membaca dan merapikan file dan foto yang kamu pasang untukku, serta mengurus pengingat dan tugas terjadwal.\n- Pengaturan izinmu menentukan kapan aku meminta konfirmasi.\n- Pesanmu dikirim ke model yang kamu gunakan. Jika sinkronisasi aktif, DON\'T CARE menyinkronkan percakapanmu di semua perangkatmu. Kamu bisa menonaktifkannya di “Kontrol data”.</string>
     <string name="nm_intro_ask_name">Sebelum mulai, aku harus memanggilmu apa?</string>
 
     <!-- First conversation: the name chooser -->
@@ -404,7 +402,6 @@
     <string name="nm_setup_continue">Lanjutkan</string>
     <string name="nm_setup_start">Mulai</string>
     <string name="nm_setup_skip_models">Lewati dulu</string>
-    <string name="nm_setup_fine_print">Kuncimu tetap di ponsel ini dan hanya dikirim ke penyedia yang kamu pilih.</string>
     <string name="nm_setup_learn_more">Pelajari lebih lanjut</string>
     <string name="nm_setup_settings">Pengaturan</string>
 
@@ -649,7 +646,6 @@
     <string name="nm_pc_none_short">Tidak ada</string>
     <string name="nm_pc_intro">Ucapkan di sini, dikerjakan di komputermu: perintah, file, halaman di browser-nya, melihat layarnya, atau satu tugas utuh untuk DON\'T CARE di sana. Ponsel yang mengendalikan komputer, tidak pernah sebaliknya; setiap persetujuan diputuskan di sini dulu.</string>
     <string name="nm_pc_hub_title">Cara mudah: DON\'T CARE Desktop, akun yang sama</string>
-    <string name="nm_pc_hub_body">Pasang DON\'T CARE Desktop di komputer dan masuk dengan akun ponsel ini; komputer muncul di Akun → Perangkat dalam hitungan detik.</string>
     <string name="nm_pc_hub_download">Dapatkan DON\'T CARE Desktop</string>
     <string name="nm_pc_hub_account">Akun dan perangkat</string>
     <string name="nm_pc_section_paired">Komputer di akun ini</string>
@@ -659,7 +655,6 @@
     <string name="nm_pc_last_seen">terlihat %1$s</string>
     <string name="nm_pc_offline">offline</string>
     <string name="nm_pc_online">online</string>
-    <string name="nm_pc_account_none">Ponsel ini belum masuk ke DON\'T CARE; masuk dulu, lalu komputer dengan akun yang sama.</string>
     <string name="nm_pc_account_hint">Ponsel ini masuk sebagai %1$s; komputer harus masuk dengan akun yang sama.</string>
     <string name="nm_pc_checking">Memeriksa…</string>
     <string name="nm_pc_answering">%1$s menjawab</string>
@@ -689,12 +684,7 @@
     <string name="nm_welcome_tagline">Agen pribadi open source untuk setiap perangkat yang kamu miliki.</string>
     <string name="nm_welcome_email">Masuk (gratis)</string>
     <string name="nm_welcome_fine_print">Satu akun menyatukan perangkatmu dan membawa pemakaian model gratis; tidak ada tagihan. Kunci API-mu sendiri bisa ditambahkan setelahnya.</string>
-    <string name="nm_setup_source_title">Model mana yang menjawab?</string>
-    <string name="nm_setup_source_sub">Akunmu sudah membawa satu. Kamu juga bisa menambahkan kunci API sendiri dan berpindah kapan saja.</string>
-    <string name="nm_setup_source_cloud">Pakai model DON\'T CARE</string>
-    <string name="nm_setup_source_cloud_sub">DeepSeek untuk chat dan Qwen untuk tangan, dengan kuota gratis per akun yang dibayar pengembang. Tidak perlu diatur apa-apa.</string>
     <string name="nm_setup_source_own_sub">OpenAI, Anthropic, DeepSeek, Bailian dan endpoint lain yang kompatibel dengan OpenAI. Kuncinya tetap di ponsel ini.</string>
-    <string name="nm_setup_source_fine_print">Keduanya tidak saling bersaing: model Cloud tetap tersedia, dan setiap grup model memilih modelnya sendiri.</string>
     <string name="nm_setup_password_title">Atur kata sandi</string>
     <string name="nm_setup_password_sub">Akunmu sudah masuk. Dengan kata sandi, komputermu dan ponselmu yang lain bisa langsung masuk tanpa menunggu kode.</string>
     <string name="nm_setup_password_set">Atur kata sandi</string>
@@ -704,7 +694,6 @@
     <string name="nm_welcome_feat_hands">Tangan: ia memakai ponselmu</string>
     <string name="nm_welcome_feat_hands_sub">Memesan kereta, memesan makanan, mencari sesuatu di aplikasi; kamu mengawasi, dan bisa menghentikannya kapan saja</string>
     <string name="nm_welcome_feat_reach">Jangkauan: komputermu, dari sini</string>
-    <string name="nm_welcome_feat_reach_sub">Pasang DON\'T CARE Desktop di mesin Mac, Windows atau Linux, masuk dengan akun yang sama, lalu beri pekerjaan dari ponsel</string>
     <string name="nm_welcome_notice">DON\'T CARE adalah proyek komunitas open source nirlaba: gratis, selamanya. Modelnya datang dengan kuota gratis yang dibayar pengembang; setelah itu, kuncimu sendiri. Tidak ada yang dijual; apa yang disimpan relay ada di kebijakan privasi, dan Pengaturan → Kontrol data ada di tanganmu.</string>
     <string name="nm_welcome_hands_title">Izinkan ia memakai ponselmu</string>
     <string name="nm_welcome_hands_sub">Dengan dua izin ia bisa membuka aplikasi, mengetuk dan mengetik untukmu. Kapsul dengan setiap langkah dan tombol Berhenti tetap ada di layar; login, kata sandi dan kode selalu milikmu.</string>
@@ -712,8 +701,6 @@
     <string name="nm_welcome_skip">Lewati dulu</string>
     <string name="nm_welcome_hands_fine_print">Yang lain tetap berfungsi tanpa ini. Keduanya ada di Pengaturan → Tangan kapan pun kamu mau.</string>
     <string name="nm_welcome_meet_fine_print">Sebelum hal yang tidak bisa ditarik kembali (menghapus, mengirim, membayar) ia berhenti dan bertanya dulu padamu.</string>
-    <string name="nm_cloud_signin_title">Mulai dengan DON\'T CARE</string>
-    <string name="nm_cloud_signin_subtitle">Kode ke ponsel atau kotak masukmu, atau kata sandimu, setelah kamu mengaturnya.</string>
     <string name="nm_cloud_mode_code">Dengan kode</string>
     <string name="nm_cloud_mode_password">Dengan kata sandi</string>
     <string name="nm_cloud_password">Kata sandi</string>
@@ -737,7 +724,6 @@
     <string name="nm_cloud_server_https">Gunakan https untuk server di luar jaringanmu sendiri. http cukup untuk alamat privat (10.x, 192.168.x, 172.16-31.x, localhost, nama .local atau .ts.net).</string>
     <string name="nm_lan_only_https">http:// polos hanya berfungsi untuk alamat di jaringanmu sendiri (10.x, 172.16-31.x, 192.168.x, nama .local); gunakan https:// untuk %1$s.</string>
     <string name="nm_cloud_server_unreachable">Tidak ada relay yang menjawab di %1$s. Periksa alamatnya dan pastikan relay berjalan.</string>
-    <string name="nm_cloud_server_default">Kembali ke DON\'T CARE</string>
     <string name="nm_cloud_server_row">Server</string>
     <string name="nm_cloud_server_change">Ganti</string>
     <string name="nm_cloud_server_change_confirm">Kunci ponsel ini milik server saat ini. Keluar dulu di sini, lalu masuk ke server lain dari layar masuk.</string>
@@ -746,7 +732,6 @@
     <string name="nm_cloud_sms_region">Kode SMS hanya sampai ke nomor Tiongkok daratan. Gunakan alamat e-mail saja.</string>
     <string name="nm_cloud_fine_print">Relay menyimpan id akun, pengenal yang disamarkan, jumlah pemakaian serta nama dan tampilan agenmu; selebihnya, dan apa yang bisa kamu matikan, ada di kebijakan privasi.</string>
     <string name="nm_cloud_not_signed_in">Belum masuk</string>
-    <string name="nm_cloud_not_signed_in_sub">Masuk dengan nomor ponsel atau e-mail untuk kuota gratis. Penyediamu sendiri tetap seperti semula.</string>
     <string name="nm_cloud_sign_in">Masuk</string>
     <string name="nm_cloud_channel_phone">Nomor ponsel</string>
     <string name="nm_cloud_channel_email">E-mail</string>
@@ -758,13 +743,9 @@
     <string name="nm_cloud_used_today_open">Hari ini %1$s</string>
     <string name="nm_cloud_refresh">Segarkan saldo</string>
     <string name="nm_cloud_refreshing">Menyegarkan…</string>
-    <string name="nm_cloud_how_it_works">DON\'T CARE adalah penyedia biasa di aplikasi ini: modelnya tercantum di Penyedia dan bisa dicampur dengan modelmu sendiri dalam satu grup model.</string>
     <string name="nm_cloud_open_provider">Pengaturan penyedia</string>
     <string name="nm_cloud_sign_out">Keluar</string>
-    <string name="nm_cloud_sign_out_sub">Kunci ponsel ini dicabut dan penyedia Cloud dihapus; kuota tetap di akunmu.</string>
-    <string name="nm_cloud_sign_out_confirm">Penyedia DON\'T CARE dan modelnya akan dihapus dari ponsel ini.</string>
     <string name="nm_cloud_row_remaining">%1$s tersisa</string>
-    <string name="nm_cloud_row_sign_in">Masuk</string>
     <string name="nm_cloud_err_bad_identifier">Itu tidak tampak seperti alamat e-mail.</string>
     <string name="nm_cloud_err_code_wrong">Kode salah.</string>
     <string name="nm_cloud_err_code_expired">Kode itu sudah kedaluwarsa; kirim yang baru.</string>
@@ -776,11 +757,7 @@
     <string name="nm_cloud_err_account_deleted">Akun ini telah dihapus. Masuk lagi untuk memulai akun baru.</string>
     <string name="nm_cloud_err_out_of_tokens">Kuota sudah habis.</string>
     <string name="nm_cloud_err_daily_cap">Jatah token hari ini sudah habis; kembali lagi besok.</string>
-    <string name="nm_cloud_err_allowance">Kuota gratis sudah habis. Undang teman (+¥%1$s untuk kalian masing-masing) atau tambahkan kuncimu sendiri di Pengaturan → Penyedia; Alibaba Cloud Bailian yang paling cepat.</string>
-    <string name="nm_cloud_err_allowance_abroad">Kuota gratis sudah habis. Undang teman (+¥%1$s untuk kalian masing-masing) atau tambahkan kuncimu sendiri di Pengaturan → Penyedia; OpenRouter yang paling cepat: satu akun, satu kunci, bayar sesuai pemakaian.</string>
-    <string name="nm_cloud_warn_line">Kuota gratis hampir habis: tersisa ¥%1$s dari ¥%2$s. Undang teman (+¥%3$s untuk kalian masing-masing) atau tambahkan kuncimu sendiri, keduanya di Akun.</string>
     <string name="nm_cloud_err_rate_limited">Terlalu banyak permintaan sekaligus. Tunggu sebentar.</string>
-    <string name="nm_cloud_err_unreachable">Tidak bisa menjangkau DON\'T CARE. Periksa koneksi.</string>
     <string name="nm_cloud_err_generic">Ada yang salah.</string>
     <string name="nm_cloud_err_bad_credentials">E-mail atau kata sandi salah.</string>
     <string name="nm_cloud_err_no_password">Akun ini belum punya kata sandi. Masuk dengan kode, lalu atur di Akun.</string>
@@ -796,10 +773,6 @@
     <string name="nm_cloud_err_content_rejected">Pemeriksaan konten penyedia model menolak permintaan ini. Coba kata-kata lain, atau mulai obrolan baru jika terus terjadi: kata-kata yang ditolaknya bisa berada lebih awal dalam percakapan.</string>
     <string name="nm_cloud_err_provider_busy">Penyedia model sedang sibuk. Coba lagi sebentar lagi.</string>
     <string name="nm_cloud_err_provider_busy_wait">Penyedia model sedang sibuk. Coba lagi dalam %1$s.</string>
-    <string name="nm_cloud_err_model_not_offered">DON\'T CARE tidak lagi menyediakan model itu. Pilih yang lain di Pengaturan → DON\'T CARE.</string>
-    <string name="nm_cloud_err_relay_down">DON\'T CARE tidak menjawab. Coba lagi sebentar lagi.</string>
-    <string name="nm_cloud_err_allowance_paused">Kuota gratis di relay ini dijeda untuk sementara, bukan habis. Tambahkan kunci sendiri atau masuk dengan paket yang sudah kamu bayar, di Pengaturan → DON\'T CARE. Login, perangkat, dan sisa kuotamu tetap seperti semula.</string>
-    <string name="nm_cloud_err_service_paused">DON\'T CARE dijeda oleh operatornya untuk sementara; login dan datamu tetap tersimpan. Coba lagi nanti.</string>
     <string name="nm_cloud_err_sync_paused">Sinkronisasi percakapan di relay ini dijeda untuk sementara; yang tersimpan tetap ada, dan perangkatmu tetap bekerja sendiri-sendiri.</string>
     <string name="nm_cloud_err_hub_paused">Hubungan antar perangkat di relay ini dijeda untuk sementara; setiap perangkat tetap bekerja sendiri.</string>
     <string name="nm_refusal_relay_says">Kata relay: %1$s</string>
@@ -886,7 +859,6 @@
     <string name="nm_data_title">Kontrol data</string>
     <string name="nm_data_improve">Bantu tingkatkan model AI DON\'T CARE</string>
     <string name="nm_data_why">Selama ini nyala, teks chat tersebut (apa yang kamu tulis, apa jawaban model dan alat yang dipilihnya) juga masuk ke set latih untuk model terbuka milik komunitas: tanpa memorimu atau SOUL (prompt sistem), tanpa hasil yang dikembalikan alat, tanpa gambar, dan tanpa identitasmu. Saat mati, tidak ada lagi yang masuk; rekamannya sendiri tetap ada sampai kamu menghapusnya. Giliran dengan kuncimu sendiri ada di rekaman, tidak pernah di set latih.</string>
-    <string name="nm_data_record_why">DON\'T CARE menyimpan utuh setiap giliran chat-mu dengan model-modelnya sebagai rekaman akunmu: apa yang dikirim ke model, apa jawabannya, alat dan hasil yang dikembalikannya, gambar sebagai berkas. Mulai aplikasi 1.0.7, giliran yang dijawab dengan kuncimu sendiri juga masuk. Ini datamu: hanya perangkatmu dan orang yang menjalankan relay yang bisa membacanya.</string>
     <string name="nm_data_record_held">Rekaman menyimpan %1$d giliran dari akun ini (%2$d dengan kuncimu sendiri), dengan %3$d gambar.</string>
     <string name="nm_data_record_empty">Rekaman belum menyimpan apa pun dari akun ini.</string>
     <string name="nm_data_record_keep_days">Relay ini menyimpan sebuah giliran selama %1$d hari.</string>
@@ -900,7 +872,6 @@
     <string name="nm_data_delete_sub">Menghapus rekaman chat akun ini dan setiap giliran latih yang disimpan darinya, entah sakelarnya sedang nyala atau mati. Mematikan sakelar tetap menyimpan yang sudah tersimpan sampai kamu menghapusnya di sini.</string>
     <string name="nm_data_delete_confirm">Rekaman chat-mu dan giliran latih yang disimpan akan dihapus dari server. Ini tidak bisa dibatalkan.</string>
     <string name="nm_data_deleted">Dihapus: %1$d giliran rekaman, %2$d berkas, %3$d giliran latih.</string>
-    <string name="nm_data_sign_in">Masuk ke DON\'T CARE untuk memakainya.</string>
     <string name="nm_data_privacy">Kebijakan privasi</string>
     <string name="nm_data_status_on">Nyala</string>
     <string name="nm_data_status_off">Mati</string>
@@ -988,7 +959,6 @@
     <string name="nm_hub_channel">Pesan dari perangkatmu</string>
     <string name="nm_hub_service_channel">Terhubung ke perangkatmu</string>
     <string name="nm_hub_service_title">DON\'T CARE · bisa dijangkau dari perangkatmu</string>
-    <string name="nm_hub_service_connecting">Menghubungkan ke DON\'T CARE…</string>
     <string name="nm_hub_service_alone">Tidak ada perangkat lain yang online saat ini</string>
     <plurals name="nm_hub_service_devices">
         <item quantity="other">%d perangkat online</item>
@@ -1090,13 +1060,10 @@
 
     <!-- Conversation sync between the account's devices (contract C7) -->
     <string name="nm_sync_title">Sinkronkan percakapan antar perangkatku</string>
-    <string name="nm_sync_caption">Teks obrolanmu disimpan di DON\'T CARE supaya setiap perangkat menampilkan percakapan yang sama. File dan gambar tetap di perangkat tempat dibuatnya.</string>
     <string name="nm_sync_sign_in">Masuk untuk menyinkronkan</string>
     <string name="nm_sync_on_toast">Nyala. Percakapan ponsel ini sedang dikirim.</string>
     <string name="nm_sync_off_toast">Mati. Yang tersimpan sudah dihapus.</string>
     <string name="nm_sync_delete">Hapus percakapan yang disinkronkan</string>
-    <string name="nm_sync_delete_sub">Menghapus teks percakapanmu dari DON\'T CARE. Setiap perangkat tetap menyimpan yang sudah dimilikinya; sinkronisasi tetap nyala.</string>
-    <string name="nm_sync_delete_confirm">Percakapan yang tersimpan di DON\'T CARE dihapus. Obrolan di perangkatmu tetap seperti semula.</string>
     <string name="nm_sync_deleted">Percakapan yang disinkronkan dihapus.</string>
     <string name="nm_sync_from">Dari %1$s</string>
     <string name="nm_sync_attachment_note">[Lampiran %1$s, tetap di perangkat tempat dibuatnya]</string>
@@ -1165,7 +1132,6 @@
     <string name="nm_ways_devices">Perangkat</string>
     <!-- 0.1.41 Choice: Settings → Models, the "Use it for" card, one turn on the Cloud -->
     <string name="nm_models_title">Model</string>
-    <string name="nm_models_intro">Model mana mengerjakan apa. Setiap baris membuka pemilih; DON\'T CARE dan penyedia yang kamu tambahkan muncul di sana bersama model yang cocok.</string>
     <string name="nm_models_chat_title">Chat</string>
     <string name="nm_models_chat_sub">Model yang berbicara denganmu.</string>
     <string name="nm_models_hands_title">Mengoperasikan layar</string>
@@ -1177,19 +1143,12 @@
     <string name="nm_models_chat_applies">Berlaku untuk chat utama dan chat baru; chat sampingan tetap memakai modelnya sendiri.</string>
     <string name="nm_models_media_more">Opsi gambar dan klip lainnya</string>
     <string name="nm_models_media_more_sub">Ketik nama model, lihat apa yang berhenti tanpa tiap model, atau periksa lagi model video mana yang bisa dipakai sebuah kunci.</string>
-    <string name="nm_models_cloud_switch">Gunakan model DON\'T CARE</string>
-    <string name="nm_models_cloud_on_sub">DON\'T CARE adalah salah satu sumber untuk baris di bawah; yang berjalan di sana dipotong dari jatah Anda.</string>
-    <string name="nm_models_cloud_off_sub">Mati: tidak ada yang berjalan di DON\'T CARE kecuali Anda mengetuk \"Pakai DON\'T CARE kali ini\". Anda tetap masuk untuk sinkronisasi dan perangkat Anda.</string>
-    <string name="nm_models_cloud_off_refused">Tambahkan penyedia Anda sendiri lebih dulu; dengan DON\'T CARE mati, tidak ada lagi yang bisa menjawab.</string>
     <string name="nm_chat_no_model">Saat ini tidak ada model yang bisa menjawab. Pilih satu di Setelan › Model.</string>
-    <string name="nm_cloud_provider_no_delete">Penyedia ini adalah akun DON\'T CARE Anda. Matikan di atas untuk berhenti memakai modelnya; untuk keluar, buka Pengaturan › DON\'T CARE.</string>
-    <string name="nm_welcome_own_key">Pakai kunci API sendiri saja</string>
     <string name="nm_useit_title">Pakai untuk</string>
     <string name="nm_useit_body_signed_out">Pilih apa yang ditangani kunci ini.</string>
     <string name="nm_useit_use">Pakai</string>
     <string name="nm_useit_not_now">Nanti saja</string>
     <string name="nm_useit_footnote">Kamu bisa mengubahnya kapan saja di Setelan › Model.</string>
-    <string name="nm_retry_on_cloud">Pakai DON\'T CARE kali ini</string>
     <string name="nm_hands_why_chat_provider">bawaan tangan dari penyedia chat-mu</string>
     <string name="nm_models_auto">Otomatis</string>
     <string name="nm_models_auto_currently">Saat ini %1$s</string>
@@ -1516,16 +1475,11 @@
     <string name="nm_voice_input_button_title">Tombol input suara bawaan</string>
     <string name="nm_voice_input_button_sub">Nonaktif secara default; gunakan dikte papan ketik untuk mengubah suara menjadi teks, atau aktifkan untuk menampilkan panel suara bawaan</string>
     <string name="nm_psync_title">Sinkronkan penyedia API antar perangkat saya</string>
-    <string name="nm_psync_caption">Endpoint API, model, dan kunci Anda dienkripsi dengan AES-256-GCM di DON\'T CARE agar setiap perangkat yang masuk dapat menggunakannya. Alamat loopback lokal dan login OAuth tetap di perangkat ini.</string>
     <string name="nm_psync_sign_in">Masuk untuk menyinkronkan.</string>
     <string name="nm_psync_kept">%1$d tersinkronisasi sejauh ini.</string>
     <string name="nm_psync_on_toast">Aktif. Penyedia API Anda sedang disinkronkan.</string>
-    <string name="nm_psync_off_toast">Nonaktif. Penyedia API tersinkronisasi telah dihapus dari DON\'T CARE.</string>
-    <string name="nm_psync_off_confirm">Menonaktifkan ini langsung menghapus semua penyedia API tersinkronisasi dari DON\'T CARE. Konfigurasi di tiap perangkat tetap ada.</string>
     <string name="nm_psync_turn_off">Matikan</string>
     <string name="nm_psync_delete">Hapus penyedia API tersinkronisasi</string>
-    <string name="nm_psync_delete_sub">Menghapus salinan terenkripsi dari DON\'T CARE. Setiap perangkat tetap menyimpan konfigurasinya; sinkronisasi tetap aktif.</string>
-    <string name="nm_psync_delete_confirm">Penyedia API tersinkronisasi dan kunci terenkripsi akan dihapus dari DON\'T CARE. Konfigurasi di perangkat Anda tetap tidak berubah.</string>
     <string name="nm_psync_deleted">Penyedia API tersinkronisasi dihapus.</string>
 
     <string name="nm_data_deleted_simple">Catatan tersimpan dihapus.</string>
