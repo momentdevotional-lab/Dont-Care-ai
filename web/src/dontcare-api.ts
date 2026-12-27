@@ -1,12 +1,16 @@
 /**
- * Typed client for DON'T CARE independent backend endpoints:
- * - /api/local-auth/* (local email+password, no external server, no email verification)
- * - /api/models/profiles/* (up to 10 model profiles per local user)
- * - /api/agents/roles/* (exactly 5 specialized configurable agent roles)
+ * Typed client for Don't Care AI independent backend endpoints:
+ * - /api/local-auth/* (local scrypt email+password, no external server)
+ * - /api/keys/* & /api/models/unlocked (strict API-key-gated model discovery)
+ * - /api/oauth/* (ChatGPT, Claude & Gemini web OAuth / session-token bridge)
+ * - /api/agents/roles/* & /api/workflow/plan (5-slot workflow model assignment & router)
+ * - /api/screen/* (async WebSocket/SSE live Linux screen & cursor streaming)
  * - /api/nvidia/* (NVIDIA NIM API orchestration with role-based fallback)
  */
 
 const TOKEN_STORAGE_KEY = "dontcare_local_session_token";
+
+export type WorkflowRoleId = "chat" | "coding" | "web_search" | "computer_use" | "automation";
 
 export interface LocalUser {
   user_id: string;
@@ -34,11 +38,55 @@ export interface ModelProfile {
   max_tokens: number | null;
 }
 
+export interface ProviderKeyEntry {
+  provider: string;
+  label: string;
+  api_base: string;
+  configured: boolean;
+  validated: boolean;
+  api_key_masked: string;
+  status_message: string;
+  updated_at: number;
+}
+
+export interface UnlockedModel {
+  provider: string;
+  provider_label: string;
+  model_id: string;
+  label: string;
+  source: "api_key" | "oauth" | "api_key+oauth" | "profile";
+  supports_tools: boolean;
+  supports_vision: boolean;
+  supports_reasoning: boolean;
+}
+
+export interface UnlockedModelsResponse {
+  active_providers: string[];
+  models: UnlockedModel[];
+  count: number;
+  strict_gating: boolean;
+}
+
+export interface OAuthAccountEntry {
+  provider: "openai" | "anthropic" | "gemini";
+  label: string;
+  connected: boolean;
+  auth_mode: "none" | "oauth_pkce" | "session_token";
+  account_label: string;
+  token_masked: string;
+  client_hint: string;
+  models: string[];
+  pending: boolean;
+  pending_url: string;
+}
+
 export interface AgentRoleConfig {
-  role_id: "chat_control" | "terminal_control" | "coding" | "research" | "automation";
+  role_id: WorkflowRoleId;
   name: string;
   description: string;
   model_profile_id: string | null;
+  assigned_provider: string | null;
+  assigned_model_id: string | null;
   system_instructions: string;
   allowed_tools: string[];
   requires_sentinel_approval: boolean;
@@ -46,6 +94,34 @@ export interface AgentRoleConfig {
   temperature: number;
   status: string;
   last_error: string | null;
+}
+
+export interface WorkflowPlanStep {
+  index: number;
+  role_id: WorkflowRoleId;
+  role_name: string;
+  instruction: string;
+  assigned_model: string | null;
+  assigned_provider: string | null;
+  requires_sentinel_approval: boolean;
+  status: string;
+}
+
+export interface WorkflowPlan {
+  prompt: string;
+  step_count: number;
+  steps: WorkflowPlanStep[];
+  warnings: string[];
+  ready: boolean;
+}
+
+export interface ScreenStreamConfig {
+  fps: number;
+  jpeg_quality: number;
+  max_width: number;
+  speed_preset: "eco" | "balanced" | "ultra";
+  require_approval_for_clicks: boolean;
+  require_approval_for_shell: boolean;
 }
 
 export interface NvidiaModelEntry {
@@ -93,22 +169,26 @@ async function dcFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(path, { ...init, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const detail = typeof data?.detail === "string" ? data.detail : JSON.stringify(data?.detail || res.statusText);
+    const detail =
+      typeof data?.detail === "string"
+        ? data.detail
+        : JSON.stringify(data?.detail || res.statusText);
     throw new Error(detail);
   }
   return data as T;
 }
 
 export const dontCareApi = {
-  authStatus: () => dcFetch<{
-    app_name: string;
-    local_only: boolean;
-    sync_enabled: boolean;
-    email_verification: boolean;
-    has_accounts: boolean;
-    notice: string;
-    max_model_profiles: number;
-  }>("/api/local-auth/status"),
+  authStatus: () =>
+    dcFetch<{
+      app_name: string;
+      local_only: boolean;
+      sync_enabled: boolean;
+      email_verification: boolean;
+      has_accounts: boolean;
+      notice: string;
+      max_model_profiles: number;
+    }>("/api/local-auth/status"),
 
   register: async (email: string, password: string, display_name?: string) => {
     const res = await dcFetch<{ token: string; expires_at: number; user: LocalUser }>(
@@ -129,7 +209,9 @@ export const dontCareApi = {
   },
 
   logout: async () => {
-    await dcFetch<{ ok: boolean }>("/api/local-auth/logout", { method: "POST" }).catch(() => ({ ok: true }));
+    await dcFetch<{ ok: boolean }>("/api/local-auth/logout", { method: "POST" }).catch(() => ({
+      ok: true,
+    }));
     setStoredSessionToken(null);
   },
 
@@ -144,6 +226,45 @@ export const dontCareApi = {
     return res;
   },
 
+  // Strict API-key-gated discovery
+  listKeys: () => dcFetch<{ keys: ProviderKeyEntry[]; notice: string }>("/api/keys"),
+
+  saveKey: (provider: string, api_key: string, api_base = "") =>
+    dcFetch<{ key: ProviderKeyEntry; unlocked: UnlockedModelsResponse }>(
+      `/api/keys/${encodeURIComponent(provider)}`,
+      { method: "PUT", body: JSON.stringify({ api_key, api_base }) },
+    ),
+
+  deleteKey: (provider: string) =>
+    dcFetch<{ ok: boolean; unlocked: UnlockedModelsResponse }>(
+      `/api/keys/${encodeURIComponent(provider)}`,
+      { method: "DELETE" },
+    ),
+
+  unlockedModels: () => dcFetch<UnlockedModelsResponse>("/api/models/unlocked"),
+
+  // OAuth / session bridges (ChatGPT, Claude, Gemini)
+  oauthAccounts: () => dcFetch<{ accounts: OAuthAccountEntry[] }>("/api/oauth/accounts"),
+
+  oauthStartLogin: (provider: string, redirect_uri?: string) =>
+    dcFetch<{ provider: string; label: string; url: string; state: string; redirect_uri: string }>(
+      `/api/oauth/${encodeURIComponent(provider)}/login`,
+      { method: "POST", body: JSON.stringify(redirect_uri ? { redirect_uri } : {}) },
+    ),
+
+  oauthConnectSession: (provider: string, session_token: string, account_label = "") =>
+    dcFetch<{ account: OAuthAccountEntry; unlocked: UnlockedModelsResponse }>(
+      `/api/oauth/${encodeURIComponent(provider)}/session`,
+      { method: "POST", body: JSON.stringify({ session_token, account_label }) },
+    ),
+
+  oauthDisconnect: (provider: string) =>
+    dcFetch<{ account: OAuthAccountEntry; unlocked: UnlockedModelsResponse }>(
+      `/api/oauth/${encodeURIComponent(provider)}/disconnect`,
+      { method: "POST" },
+    ),
+
+  // Legacy model profiles
   listProfiles: () =>
     dcFetch<{ profiles: ModelProfile[]; count: number; max_profiles: number; notice: string }>(
       "/api/models/profiles",
@@ -165,23 +286,56 @@ export const dontCareApi = {
     }),
 
   deleteProfile: (id: string) =>
-    dcFetch<{ ok: boolean }>(`/api/models/profiles/${encodeURIComponent(id)}`, { method: "DELETE" }),
+    dcFetch<{ ok: boolean }>(`/api/models/profiles/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }),
 
   setDefaultProfile: (id: string) =>
     dcFetch<{ profile: ModelProfile }>(`/api/models/profiles/${encodeURIComponent(id)}/default`, {
       method: "POST",
     }),
 
+  // 5-Slot Workflow Role Assignment & Planner
   listRoles: () => dcFetch<{ roles: AgentRoleConfig[]; count: number }>("/api/agents/roles"),
 
-  updateRole: (roleId: string, updates: Partial<Pick<AgentRoleConfig, "model_profile_id" | "system_instructions" | "enabled" | "temperature">>) =>
+  updateRole: (
+    roleId: string,
+    updates: Partial<
+      Pick<
+        AgentRoleConfig,
+        | "model_profile_id"
+        | "assigned_provider"
+        | "assigned_model_id"
+        | "system_instructions"
+        | "enabled"
+        | "temperature"
+      >
+    >,
+  ) =>
     dcFetch<{ role: AgentRoleConfig }>(`/api/agents/roles/${encodeURIComponent(roleId)}`, {
       method: "PUT",
       body: JSON.stringify(updates),
     }),
 
-  resetRoles: () => dcFetch<{ roles: AgentRoleConfig[] }>("/api/agents/roles/reset", { method: "POST" }),
+  resetRoles: () =>
+    dcFetch<{ roles: AgentRoleConfig[] }>("/api/agents/roles/reset", { method: "POST" }),
 
+  planWorkflow: (prompt: string) =>
+    dcFetch<WorkflowPlan>("/api/workflow/plan", {
+      method: "POST",
+      body: JSON.stringify({ prompt }),
+    }),
+
+  // Live Linux Agent Screen Streaming config
+  getScreenConfig: () => dcFetch<ScreenStreamConfig>("/api/screen/config"),
+
+  updateScreenConfig: (updates: Partial<ScreenStreamConfig>) =>
+    dcFetch<ScreenStreamConfig>("/api/screen/config", {
+      method: "PUT",
+      body: JSON.stringify(updates),
+    }),
+
+  // NVIDIA orchestration
   nvidiaStatus: () => dcFetch<NvidiaStatus>("/api/nvidia/status"),
 
   nvidiaConfigure: (api_key: string, base_url = "https://integrate.api.nvidia.com/v1") =>
@@ -191,8 +345,11 @@ export const dontCareApi = {
     }),
 
   nvidiaUpdateRoute: (roleId: string, model_ids: string[]) =>
-    dcFetch<{ role_id: string; route: string[] }>(`/api/nvidia/routes/${encodeURIComponent(roleId)}`, {
-      method: "PUT",
-      body: JSON.stringify({ model_ids }),
-    }),
+    dcFetch<{ role_id: string; route: string[] }>(
+      `/api/nvidia/routes/${encodeURIComponent(roleId)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify({ model_ids }),
+      },
+    ),
 };

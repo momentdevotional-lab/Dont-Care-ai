@@ -1,4 +1,6 @@
 [submodule "android/deps/proot"]
 	path = android/deps/proot
 	url = https://github.com/OpenMinis/proot.git
-	branch = main
+	# The fork has no 'main' branch — only master and release branches.
+	# actions/checkout leaves the directory empty when the branch is missing.
+	branch = master

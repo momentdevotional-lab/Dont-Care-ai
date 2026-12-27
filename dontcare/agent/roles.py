@@ -1,18 +1,15 @@
-"""Exactly five specialized, configurable AI agent roles for DON'T CARE.
+"""Exactly five specialized, configurable AI workflow slots for Don't Care AI.
 
 Roles:
-1. Chat Control Agent (``chat_control``)
-2. Terminal Control Agent (``terminal_control``)
-3. Coding Agent (``coding``)
-4. Research Agent (``research``)
-5. Automation Agent (``automation``)
+1. Chat & General Assistant (``chat``)
+2. Coding & Terminal (``coding``)
+3. Web Search & Research (``web_search``)
+4. Screen & Linux Computer Control (``computer_use``)
+5. Automation & Workflow Orchestrator (``automation``)
 
-Security invariants:
-- Each role has an explicit least-privilege tool allowlist.
-- Terminal Control Agent and Automation Agent keep Sentinel approval checks active for
-  potentially destructive operations.
-- Each role can bind independently to any of the user's up to 10 model profiles (or share
-  the same profile across multiple roles).
+Backward compatibility:
+- Legacy role IDs (``chat_control``, ``terminal_control``, ``research``) migrate automatically.
+- Computer Control and Automation keep Sentinel approval checks active for destructive actions.
 """
 
 from __future__ import annotations
@@ -24,12 +21,23 @@ from pathlib import Path
 from typing import Any
 
 ROLE_ORDER = (
-    "chat_control",
-    "terminal_control",
+    "chat",
     "coding",
-    "research",
+    "web_search",
+    "computer_use",
     "automation",
 )
+
+LEGACY_ROLE_MAP: dict[str, str] = {
+    "chat_control": "chat",
+    "terminal_control": "computer_use",
+    "research": "web_search",
+}
+
+
+def normalize_role_id(role_id: str) -> str:
+    rid = role_id.strip().lower()
+    return LEGACY_ROLE_MAP.get(rid, rid)
 
 
 @dataclass
@@ -41,6 +49,8 @@ class AgentRoleConfig:
     system_instructions: str
     allowed_tools: list[str]
     requires_sentinel_approval: bool
+    assigned_provider: str | None = None
+    assigned_model_id: str | None = None
     enabled: bool = True
     temperature: float = 0.2
     status: str = "idle"
@@ -52,18 +62,18 @@ class AgentRoleConfig:
 
 
 def default_agent_roles() -> list[AgentRoleConfig]:
-    """Return the exact five default specialized agent role configurations."""
+    """Return the exact five default specialized workflow slot configurations."""
     now = time.time()
     return [
         AgentRoleConfig(
-            role_id="chat_control",
-            name="Chat Control Agent",
+            role_id="chat",
+            name="Chat & General Assistant",
             description="Conversational coordinator, intent routing, memory recall, and user responses.",
             model_profile_id=None,
             system_instructions=(
-                "You are the Chat Control Agent for DON'T CARE. Answer clearly, recall relevant "
-                "local memory when helpful, and route specialized work (terminal, coding, research, "
-                "automation) to the appropriate agent role."
+                "You are the Don't Care Assistant. Answer clearly, recall relevant local memory "
+                "when helpful, and delegate specialized work (coding, web search, computer control, "
+                "automation) to the matching workflow slot."
             ),
             allowed_tools=["memory_search", "memory_save", "dispatch_role", "ask_user"],
             requires_sentinel_approval=False,
@@ -72,44 +82,38 @@ def default_agent_roles() -> list[AgentRoleConfig]:
             updated_at=now,
         ),
         AgentRoleConfig(
-            role_id="terminal_control",
-            name="Terminal Control Agent",
-            description="Shell commands, system inspection, and package operations with Sentinel checks.",
-            model_profile_id=None,
-            system_instructions=(
-                "You are the Terminal Control Agent for DON'T CARE. Propose minimal, auditable shell "
-                "commands. Never bypass Sentinel security checks or execute destructive commands "
-                "without explicit user approval."
-            ),
-            allowed_tools=["shell_exec", "read_file", "list_dir", "process_status"],
-            requires_sentinel_approval=True,
-            enabled=True,
-            temperature=0.1,
-            updated_at=now,
-        ),
-        AgentRoleConfig(
             role_id="coding",
-            name="Coding Agent",
-            description="Code generation, debugging, refactoring, diff review, and test execution.",
+            name="Coding & Terminal",
+            description="Code generation, debugging, refactoring, shell commands, and test execution.",
             model_profile_id=None,
             system_instructions=(
-                "You are the Coding Agent for DON'T CARE. Inspect existing code before modifying it, "
-                "make minimal targeted edits, preserve repository conventions, and run tests to verify."
+                "You are the Coding & Terminal specialist for Don't Care AI. Inspect existing code "
+                "before editing, make minimal targeted changes, propose auditable shell commands, "
+                "and run tests to verify."
             ),
-            allowed_tools=["read_file", "write_file", "edit_file", "list_dir", "search_code", "run_tests"],
+            allowed_tools=[
+                "read_file",
+                "write_file",
+                "edit_file",
+                "list_dir",
+                "search_code",
+                "shell_exec",
+                "run_tests",
+            ],
             requires_sentinel_approval=True,
             enabled=True,
             temperature=0.15,
             updated_at=now,
         ),
         AgentRoleConfig(
-            role_id="research",
-            name="Research Agent",
+            role_id="web_search",
+            name="Web Search & Research",
             description="Web research, documentation reading, source verification, and synthesis.",
             model_profile_id=None,
             system_instructions=(
-                "You are the Research Agent for DON'T CARE. Verify claims against primary sources, "
-                "cite URLs or file references accurately, and distinguish verified facts from estimates."
+                "You are the Web Search & Research specialist for Don't Care AI. Verify claims "
+                "against primary sources, cite URLs or file references accurately, and distinguish "
+                "verified facts from estimates."
             ),
             allowed_tools=["web_search", "web_browse", "read_file", "memory_search"],
             requires_sentinel_approval=False,
@@ -118,16 +122,32 @@ def default_agent_roles() -> list[AgentRoleConfig]:
             updated_at=now,
         ),
         AgentRoleConfig(
-            role_id="automation",
-            name="Automation Agent",
-            description="Scheduled routines, MCP workflows, triggers, and approved app integrations.",
+            role_id="computer_use",
+            name="Screen & Linux Computer Control",
+            description="Live Linux desktop control, X11/Wayland GUI actions, cursor movement, and apps.",
             model_profile_id=None,
             system_instructions=(
-                "You are the Automation Agent for DON'T CARE. Coordinate approved MCP tools, local "
-                "reminders, and OAuth-authorized integrations. Request user confirmation before any "
-                "external write or irreversible action."
+                "You are the Screen & Linux Computer Control specialist for Don't Care AI. "
+                "Observe the screen carefully before acting, report each step clearly, and never "
+                "bypass Sentinel approval checks for destructive operations."
             ),
-            allowed_tools=["mcp_call", "oauth_action", "schedule_task", "goal_update", "memory_search"],
+            allowed_tools=["screen_capture", "mouse_move", "mouse_click", "keyboard_type", "shell_exec"],
+            requires_sentinel_approval=True,
+            enabled=True,
+            temperature=0.1,
+            updated_at=now,
+        ),
+        AgentRoleConfig(
+            role_id="automation",
+            name="Automation & Workflow Orchestrator",
+            description="Multi-step task routing, scheduled routines, MCP workflows, and app integrations.",
+            model_profile_id=None,
+            system_instructions=(
+                "You are the Automation & Workflow Orchestrator for Don't Care AI. Coordinate "
+                "multi-step plans across Chat, Coding, Web Search, and Computer Control, and "
+                "request confirmation before any external write or irreversible action."
+            ),
+            allowed_tools=["dispatch_role", "mcp_call", "oauth_action", "schedule_task", "goal_update"],
             requires_sentinel_approval=True,
             enabled=True,
             temperature=0.2,
@@ -141,7 +161,7 @@ class AgentRoleError(ValueError):
 
 
 class AgentRoleStore:
-    """Persists the five specialized agent role configurations per local user."""
+    """Persists the five specialized workflow slot configurations per local user."""
 
     def __init__(self, user_dir: Path) -> None:
         self.user_dir = Path(user_dir)
@@ -160,7 +180,7 @@ class AgentRoleStore:
         for entry in items:
             if not isinstance(entry, dict):
                 continue
-            rid = str(entry.get("role_id", ""))
+            rid = normalize_role_id(str(entry.get("role_id", "")))
             if rid not in defaults:
                 continue
             base = defaults[rid]
@@ -169,11 +189,13 @@ class AgentRoleStore:
                 name=str(entry.get("name", base.name)),
                 description=str(entry.get("description", base.description)),
                 model_profile_id=entry.get("model_profile_id"),
+                assigned_provider=entry.get("assigned_provider"),
+                assigned_model_id=entry.get("assigned_model_id"),
                 system_instructions=str(entry.get("system_instructions", base.system_instructions)),
                 allowed_tools=list(entry.get("allowed_tools", base.allowed_tools)),
-                # Safety floor: terminal_control always requires Sentinel approval
+                # Safety floor: computer_use always requires Sentinel approval
                 requires_sentinel_approval=True
-                if rid == "terminal_control"
+                if rid == "computer_use"
                 else bool(entry.get("requires_sentinel_approval", base.requires_sentinel_approval)),
                 enabled=bool(entry.get("enabled", base.enabled)),
                 temperature=float(entry.get("temperature", base.temperature)),
@@ -185,7 +207,7 @@ class AgentRoleStore:
 
     def _save_map(self, role_map: dict[str, AgentRoleConfig]) -> None:
         payload = {
-            "version": 1,
+            "version": 2,
             "roles": [role_map[rid].to_dict() for rid in ROLE_ORDER],
         }
         tmp = self.path.with_suffix(".tmp")
@@ -197,19 +219,27 @@ class AgentRoleStore:
         return [role_map[rid] for rid in ROLE_ORDER]
 
     def get_role(self, role_id: str) -> AgentRoleConfig:
+        rid = normalize_role_id(role_id)
         role_map = self._load_map()
-        if role_id not in role_map:
+        if rid not in role_map:
             raise AgentRoleError(f"Unknown agent role '{role_id}'. Valid roles: {', '.join(ROLE_ORDER)}.")
-        return role_map[role_id]
+        return role_map[rid]
 
     def update_role(self, role_id: str, updates: dict[str, Any]) -> AgentRoleConfig:
+        rid = normalize_role_id(role_id)
         role_map = self._load_map()
-        if role_id not in role_map:
+        if rid not in role_map:
             raise AgentRoleError(f"Unknown agent role '{role_id}'.")
-        role = role_map[role_id]
+        role = role_map[rid]
         if "model_profile_id" in updates:
             val = updates["model_profile_id"]
             role.model_profile_id = str(val).strip() if val else None
+        if "assigned_provider" in updates:
+            val = updates["assigned_provider"]
+            role.assigned_provider = str(val).strip().lower() if val else None
+        if "assigned_model_id" in updates:
+            val = updates["assigned_model_id"]
+            role.assigned_model_id = str(val).strip() if val else None
         if "system_instructions" in updates and updates["system_instructions"] is not None:
             role.system_instructions = str(updates["system_instructions"]).strip()
         if "enabled" in updates and updates["enabled"] is not None:
@@ -223,12 +253,26 @@ class AgentRoleStore:
             role.status = str(updates["status"])
         if "last_error" in updates:
             role.last_error = str(updates["last_error"]) if updates["last_error"] else None
-        # Safety invariant: terminal_control can never disable Sentinel approval
-        if role_id == "terminal_control":
+        if rid == "computer_use":
             role.requires_sentinel_approval = True
         role.updated_at = time.time()
         self._save_map(role_map)
         return role
+
+    def clear_provider_assignments(self, provider: str) -> int:
+        """Immediately clear role assignments belonging to a removed/disconnected provider."""
+        pid = provider.strip().lower()
+        role_map = self._load_map()
+        cleared = 0
+        for role in role_map.values():
+            if (role.assigned_provider or "").lower() == pid:
+                role.assigned_provider = None
+                role.assigned_model_id = None
+                role.updated_at = time.time()
+                cleared += 1
+        if cleared:
+            self._save_map(role_map)
+        return cleared
 
     def can_use_tool(self, role_id: str, tool_name: str) -> bool:
         role = self.get_role(role_id)
