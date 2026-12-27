@@ -1,17 +1,17 @@
-"""Per-user model profile manager supporting up to 10 configurable profiles.
+"""Per-user model profile manager & STRICT API-key-gated model discovery.
 
-Preserves all existing providers from ``nanomuse/llm/providers.json`` (including Qwen/Bailian,
-DeepSeek, OpenAI, Anthropic, Gemini, Groq, Mistral, Ollama, LM Studio, vLLM, Custom) and adds
-NVIDIA NIM orchestration support.
-
-Security:
-- API keys are stored per local user on disk and NEVER returned in plaintext from public views.
-- External provider limits, quotas, and billing remain controlled by each provider.
+Invariants:
+- By default, NO unconfigured models are returned or shown in dropdowns.
+- Only providers with a configured & validated API key (or a connected OAuth account)
+  unlock their models in ``discover_unlocked_models()``.
+- Removing a key immediately hides that provider's models from all dropdowns.
+- API keys are stored per local user with mode 0600 and NEVER returned in plaintext.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import secrets
 import time
 from dataclasses import asdict, dataclass, field
@@ -22,8 +22,89 @@ MAX_PROFILES_PER_USER = 10
 
 PROVIDER_LIMITS_NOTICE = (
     "External API usage is governed by each provider's own quotas, rate limits, and pricing. "
-    "DON'T CARE does not impose internal token allowances or subscriptions."
+    "Don't Care AI does not impose internal token allowances or subscriptions."
 )
+
+# Canonical provider catalog used strictly when a provider is configured via API key or OAuth.
+PROVIDER_CATALOG: dict[str, dict[str, Any]] = {
+    "openai": {
+        "label": "OpenAI",
+        "key_prefix": "sk-",
+        "api_base": "https://api.openai.com/v1",
+        "models": [
+            {"id": "gpt-4o", "label": "GPT-4o", "supports_tools": True, "supports_vision": True},
+            {"id": "gpt-4o-mini", "label": "GPT-4o Mini", "supports_tools": True, "supports_vision": True},
+            {"id": "o3-mini", "label": "o3-mini", "supports_tools": True, "supports_reasoning": True},
+        ],
+    },
+    "anthropic": {
+        "label": "Anthropic",
+        "key_prefix": "sk-ant-",
+        "api_base": "https://api.anthropic.com/v1",
+        "models": [
+            {"id": "claude-3-7-sonnet", "label": "Claude 3.7 Sonnet", "supports_tools": True, "supports_vision": True},
+            {"id": "claude-3-5-sonnet", "label": "Claude 3.5 Sonnet", "supports_tools": True, "supports_vision": True},
+            {"id": "claude-3-5-haiku", "label": "Claude 3.5 Haiku", "supports_tools": True, "supports_vision": False},
+        ],
+    },
+    "gemini": {
+        "label": "Google Gemini",
+        "key_prefix": "AIza",
+        "api_base": "https://generativelanguage.googleapis.com/v1beta",
+        "models": [
+            {"id": "gemini-2.5-pro", "label": "Gemini 2.5 Pro", "supports_tools": True, "supports_vision": True},
+            {"id": "gemini-2.5-flash", "label": "Gemini 2.5 Flash", "supports_tools": True, "supports_vision": True},
+            {"id": "gemini-2.0-flash", "label": "Gemini 2.0 Flash", "supports_tools": True, "supports_vision": True},
+        ],
+    },
+    "nvidia": {
+        "label": "NVIDIA NIM",
+        "key_prefix": "nvapi-",
+        "api_base": "https://integrate.api.nvidia.com/v1",
+        "models": [
+            {"id": "meta/llama-3.3-70b-instruct", "label": "Llama 3.3 70B Instruct", "supports_tools": True},
+            {"id": "deepseek-ai/deepseek-r1", "label": "DeepSeek R1", "supports_reasoning": True},
+            {"id": "nvidia/llama-3.1-nemotron-70b-instruct", "label": "Nemotron 70B", "supports_tools": True},
+        ],
+    },
+    "groq": {
+        "label": "Groq",
+        "key_prefix": "gsk_",
+        "api_base": "https://api.groq.com/openai/v1",
+        "models": [
+            {"id": "llama-3.3-70b-versatile", "label": "Llama 3.3 70B Versatile", "supports_tools": True},
+            {"id": "mixtral-8x7b-32768", "label": "Mixtral 8x7B", "supports_tools": True},
+        ],
+    },
+    "deepseek": {
+        "label": "DeepSeek",
+        "key_prefix": "sk-",
+        "api_base": "https://api.deepseek.com/v1",
+        "models": [
+            {"id": "deepseek-chat", "label": "DeepSeek V3 Chat", "supports_tools": True},
+            {"id": "deepseek-reasoner", "label": "DeepSeek R1 Reasoner", "supports_reasoning": True},
+        ],
+    },
+    "openrouter": {
+        "label": "OpenRouter",
+        "key_prefix": "sk-or-",
+        "api_base": "https://openrouter.ai/api/v1",
+        "models": [
+            {"id": "anthropic/claude-3.5-sonnet", "label": "Claude 3.5 Sonnet (OR)", "supports_tools": True},
+            {"id": "openai/gpt-4o", "label": "GPT-4o (OR)", "supports_tools": True},
+            {"id": "google/gemini-2.0-flash-001", "label": "Gemini 2.0 Flash (OR)", "supports_tools": True},
+        ],
+    },
+    "ollama": {
+        "label": "Ollama (Local)",
+        "key_prefix": "",
+        "api_base": "http://localhost:11434/v1",
+        "models": [
+            {"id": "llama3.2", "label": "Llama 3.2 (Local)", "supports_tools": True},
+            {"id": "qwen2.5-coder:7b", "label": "Qwen 2.5 Coder 7B (Local)", "supports_tools": True},
+        ],
+    },
+}
 
 
 class ModelProfileError(ValueError):
@@ -37,6 +118,175 @@ def _mask_key(key: str) -> str:
     if len(cleaned) <= 8:
         return "*" * len(cleaned)
     return f"{cleaned[:4]}...{cleaned[-4:]}"
+
+
+def validate_provider_key_format(provider: str, api_key: str) -> tuple[bool, str]:
+    """Validate an API key format (Ollama accepts 'local' or empty endpoint flag)."""
+    pid = provider.strip().lower()
+    if pid not in PROVIDER_CATALOG:
+        return False, f"Unsupported provider '{provider}'."
+    if pid == "ollama":
+        return True, "Local Ollama endpoint enabled."
+    key = api_key.strip()
+    if len(key) < 8:
+        return False, f"API key for {PROVIDER_CATALOG[pid]['label']} is too short."
+    prefix = PROVIDER_CATALOG[pid]["key_prefix"]
+    if prefix and not key.startswith(prefix):
+        return False, f"Expected key starting with '{prefix}' for {PROVIDER_CATALOG[pid]['label']}."
+    return True, "Validated"
+
+
+class ProviderKeyStore:
+    """Stores per-user BYOK API keys for strict API-key-gated model discovery."""
+
+    def __init__(self, user_dir: Path) -> None:
+        self.user_dir = Path(user_dir)
+        self.user_dir.mkdir(parents=True, exist_ok=True)
+        self.path = self.user_dir / "provider_keys.json"
+
+    def _load_raw(self) -> dict[str, dict[str, Any]]:
+        if not self.path.exists():
+            return {}
+        try:
+            raw = json.loads(self.path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return {}
+        return raw if isinstance(raw, dict) else {}
+
+    def _save_raw(self, data: dict[str, dict[str, Any]]) -> None:
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        try:
+            os.chmod(tmp, 0o600)
+        except OSError:
+            pass
+        tmp.replace(self.path)
+
+    def list_public(self) -> list[dict[str, Any]]:
+        raw = self._load_raw()
+        out: list[dict[str, Any]] = []
+        for pid, meta in PROVIDER_CATALOG.items():
+            rec = raw.get(pid, {})
+            key = str(rec.get("api_key", ""))
+            configured = bool(rec.get("validated") and (key or pid == "ollama"))
+            out.append(
+                {
+                    "provider": pid,
+                    "label": meta["label"],
+                    "api_base": str(rec.get("api_base") or meta["api_base"]),
+                    "configured": configured,
+                    "validated": bool(rec.get("validated", False)),
+                    "api_key_masked": _mask_key(key) if key else ("local" if configured else ""),
+                    "status_message": str(rec.get("status_message", "")),
+                    "updated_at": float(rec.get("updated_at", 0.0)),
+                }
+            )
+        return out
+
+    def active_providers(self) -> list[str]:
+        raw = self._load_raw()
+        active: list[str] = []
+        for pid in PROVIDER_CATALOG:
+            rec = raw.get(pid, {})
+            key = str(rec.get("api_key", ""))
+            if rec.get("validated") and (key.strip() or pid == "ollama"):
+                active.append(pid)
+        return active
+
+    def set_key(self, provider: str, api_key: str, api_base: str = "") -> dict[str, Any]:
+        pid = provider.strip().lower()
+        ok, message = validate_provider_key_format(pid, api_key)
+        if not ok:
+            raise ModelProfileError(message)
+        data = self._load_raw()
+        data[pid] = {
+            "api_key": api_key.strip() if pid != "ollama" else (api_key.strip() or "local"),
+            "api_base": api_base.strip() or PROVIDER_CATALOG[pid]["api_base"],
+            "validated": True,
+            "status_message": message,
+            "updated_at": time.time(),
+        }
+        self._save_raw(data)
+        return next(item for item in self.list_public() if item["provider"] == pid)
+
+    def remove_key(self, provider: str) -> bool:
+        pid = provider.strip().lower()
+        data = self._load_raw()
+        if pid not in data:
+            return False
+        data.pop(pid, None)
+        self._save_raw(data)
+        return True
+
+
+def discover_unlocked_models(
+    key_store: ProviderKeyStore,
+    oauth_providers: list[str] | None = None,
+    profile_store: "ModelProfileStore | None" = None,
+) -> dict[str, Any]:
+    """Return ONLY models belonging to active API keys or connected OAuth accounts.
+
+    Returns an empty list when zero keys or accounts are configured.
+    """
+    api_active = set(key_store.active_providers())
+    oauth_active = {p.strip().lower() for p in (oauth_providers or []) if p.strip()}
+    active_all = sorted(api_active | oauth_active)
+
+    models: list[dict[str, Any]] = []
+    seen: set[tuple[str, str]] = set()
+
+    for pid in active_all:
+        meta = PROVIDER_CATALOG.get(pid)
+        if not meta:
+            continue
+        source_type = "oauth" if pid in oauth_active and pid not in api_active else (
+            "api_key+oauth" if pid in api_active and pid in oauth_active else "api_key"
+        )
+        for m in meta["models"]:
+            pair = (pid, m["id"])
+            if pair in seen:
+                continue
+            seen.add(pair)
+            models.append(
+                {
+                    "provider": pid,
+                    "provider_label": meta["label"],
+                    "model_id": m["id"],
+                    "label": m["label"],
+                    "source": source_type,
+                    "supports_tools": bool(m.get("supports_tools", True)),
+                    "supports_vision": bool(m.get("supports_vision", False)),
+                    "supports_reasoning": bool(m.get("supports_reasoning", False)),
+                }
+            )
+
+    if profile_store is not None:
+        for p in profile_store.list_profiles():
+            if not p.api_key.strip() and p.provider != "ollama" and p.provider not in oauth_active:
+                continue
+            pair = (p.provider, p.model_id)
+            if pair in seen:
+                continue
+            seen.add(pair)
+            models.append(
+                {
+                    "provider": p.provider,
+                    "provider_label": PROVIDER_CATALOG.get(p.provider, {}).get("label", p.provider.title()),
+                    "model_id": p.model_id,
+                    "label": p.name,
+                    "source": "profile",
+                    "supports_tools": p.supports_tools,
+                    "supports_vision": False,
+                    "supports_reasoning": p.supports_reasoning,
+                }
+            )
+
+    return {
+        "active_providers": active_all,
+        "models": models,
+        "count": len(models),
+        "strict_gating": True,
+    }
 
 
 @dataclass
@@ -218,8 +468,6 @@ class ModelProfileStore:
                     raise ModelProfileError(f"Field '{key}' cannot be empty.")
                 setattr(target, key, val.lower() if key == "provider" else val)
 
-        # Only overwrite api_key when explicitly provided as a non-empty string
-        # or explicit empty string when clear_api_key=True.
         if updates.get("clear_api_key"):
             target.api_key = ""
         elif "api_key" in updates and updates["api_key"] is not None:

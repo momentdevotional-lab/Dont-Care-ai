@@ -66,15 +66,16 @@
    is the pale blue the selected tab sits on, with the ink that reads on it: the Android app's
    primaryContainer and onPrimaryContainer. */
 :root {
-  --om-bg: #ffffff;
+  /* 60% Clean Pearl + 30% Crisp Slate Cards + 10% Electric Cobalt Blue */
+  --om-bg: #f8fafc;
   --om-surface: #ffffff;
-  --om-surface-2: #f6f8fc;
-  --om-border: #e2e8f0;
-  --om-fg: #0f172a;
-  --om-muted: #64748b;
-  --om-accent: #4f46e5;
-  --om-accent-soft: #eef2ff;
-  --om-accent-soft-fg: #312e81;
+  --om-surface-2: #eff6ff;
+  --om-border: #cbd5e1;
+  --om-fg: #0b1120;
+  --om-muted: #475569;
+  --om-accent: #2563eb;
+  --om-accent-soft: #dbeafe;
+  --om-accent-soft-fg: #1d4ed8;
   --om-ink: #0f172a;
   --om-ink-fg: #ffffff;
   --om-bubble-user: #0f172a;
@@ -85,15 +86,16 @@
 }
 
 html[data-theme="dark"] {
-  --om-bg: #181819;
-  --om-surface: #202022;
-  --om-surface-2: #2a2a2d;
-  --om-border: #333337;
-  --om-fg: #ffffff;
-  --om-muted: #9d9da4;
-  --om-accent: #1793ff;
-  --om-accent-soft: #1a2b4a;
-  --om-accent-soft-fg: #e5f0ff;
+  /* 60% Crisp Obsidian + 30% Deep Navy-Slate Cards + 10% Electric Cobalt Blue */
+  --om-bg: #0b1120;
+  --om-surface: #111827;
+  --om-surface-2: #1e293b;
+  --om-border: #1e3a5f;
+  --om-fg: #f8fafc;
+  --om-muted: #94a3b8;
+  --om-accent: #3b82f6;
+  --om-accent-soft: #172554;
+  --om-accent-soft-fg: #bfdbfe;
   --om-ink: #ffffff;
   --om-ink-fg: #000000;
   --om-bubble-user: #ffffff;

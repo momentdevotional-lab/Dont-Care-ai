@@ -139,7 +139,7 @@ export function SettingsScreen() {
 
   const saved = identityOf(state.profile, "", AVATAR_COLORS[0]);
   const dirty = !!state.profile && (Object.keys(identity) as (keyof Identity)[]).some((k) => identity[k] !== saved[k]);
-  const name = state.profile?.name ?? "nanoMuse";
+  const name = state.profile?.name ?? "Don't Care";
   const developer = useDeveloperTools();
   const steps = useShowSteps();
   // One page on a wide window (the sections down the left, the way Muse's desktop settings
@@ -433,14 +433,14 @@ export function SettingsScreen() {
         {/* Notifications */}
         {show("notifications") && (
         <Section title={t("Notifications")} id="notifications" plain={!wide}>
-          {androidApp() ? <PhoneAppSettings name={state.profile?.name ?? "nanoMuse"} /> : <PushSettings name={state.profile?.name ?? "nanoMuse"} />}
+          {androidApp() ? <PhoneAppSettings name={state.profile?.name ?? "Don't Care"} /> : <PushSettings name={state.profile?.name ?? "Don't Care"} />}
         </Section>
         )}
 
         {/* Keep it running: only the Android app has anything to say here */}
         {keepRunningStatus() && show("keep-running") && (
           <Section title={t("Keep it running")} id="keep-running" plain={!wide}>
-            <KeepRunningSettings name={state.profile?.name ?? "nanoMuse"} />
+            <KeepRunningSettings name={state.profile?.name ?? "Don't Care"} />
           </Section>
         )}
 
@@ -524,7 +524,7 @@ export function SettingsScreen() {
           <div className="flex items-center gap-3">
             <label htmlFor={replyLangId} className="text-[13.5px] flex-1">
               {t("Reply language")}
-              <span className="block text-[12px] text-muted">{t("What {name} writes in", { name: state.profile?.name ?? "nanoMuse" })}</span>
+              <span className="block text-[12px] text-muted">{t("What {name} writes in", { name: state.profile?.name ?? "Don't Care" })}</span>
             </label>
             <select
               id={replyLangId}
@@ -686,7 +686,7 @@ function SettingsHome({
   const hub = state.hub;
   // what the configured providers cover (contract C11), from the runtime; null on an older one
   const providers = useProviders();
-  const name = state.profile?.name ?? "nanoMuse";
+  const name = state.profile?.name ?? "Don't Care";
   const themeSetting = useThemeSetting();
   const others = hub?.devices.filter((d) => !d.this && d.kind !== "web") ?? [];
   const computers = others.filter((d) => d.kind === "computer");

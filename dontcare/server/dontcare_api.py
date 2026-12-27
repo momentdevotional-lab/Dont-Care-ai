@@ -1,26 +1,39 @@
-"""DON'T CARE FastAPI router: local auth, 10-profile models, 5 agent roles, NVIDIA orchestration."""
+"""Don't Care AI FastAPI router:
+- Local scrypt auth (unchanged)
+- Strict API-key-gated model discovery & BYOK key validation
+- Unified OAuth / session-token bridges for ChatGPT, Claude & Gemini
+- 5-slot workflow model assignment + multi-step WorkflowManager
+- Zero-lag async WebSocket/SSE live Linux screen & cursor streaming
+- Non-blocking NVIDIA API orchestration
+"""
 
 from __future__ import annotations
 
+import asyncio
 import json
 from pathlib import Path
 from typing import Any
 
-from fastapi import APIRouter, Header, HTTPException, Request
+from fastapi import APIRouter, Header, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from ..agent.roles import AgentRoleError, AgentRoleStore
+from ..agent.workflow_manager import WorkflowManager
 from ..auth.local_auth import (
     LOCAL_IDENTIFIER_NOTICE,
     AccountLockedError,
     AuthError,
     LocalAccountStore,
 )
+from ..computer.live_stream import LiveScreenStreamer, format_sse
 from ..llm.model_profiles import (
     MAX_PROFILES_PER_USER,
     PROVIDER_LIMITS_NOTICE,
     ModelProfileError,
     ModelProfileStore,
+    ProviderKeyStore,
+    discover_unlocked_models,
 )
 from ..llm.nvidia_orchestrator import (
     NVIDIA_DEFAULT_BASE_URL,
@@ -29,6 +42,7 @@ from ..llm.nvidia_orchestrator import (
     NvidiaOrchestrationError,
     NvidiaOrchestrator,
 )
+from ..oauth.manager import OAuthAccountManager, OAuthError
 
 
 class RegisterBody(BaseModel):
@@ -78,11 +92,55 @@ class ModelProfileUpdateBody(BaseModel):
     max_tokens: int | None = None
 
 
+class ProviderKeyBody(BaseModel):
+    api_key: str = ""
+    api_base: str = ""
+
+
+class OAuthLoginBody(BaseModel):
+    redirect_uri: str = "http://localhost:1455/oauth/callback"
+
+
+class OAuthCallbackBody(BaseModel):
+    code: str
+    state: str = ""
+    account_label: str = ""
+
+
+class OAuthSessionBody(BaseModel):
+    session_token: str
+    account_label: str = ""
+
+
 class AgentRoleUpdateBody(BaseModel):
     model_profile_id: str | None = None
+    assigned_provider: str | None = None
+    assigned_model_id: str | None = None
     system_instructions: str | None = None
     enabled: bool | None = None
     temperature: float | None = Field(default=None, ge=0.0, le=2.0)
+
+
+class WorkflowPlanBody(BaseModel):
+    prompt: str
+
+
+class ScreenConfigBody(BaseModel):
+    fps: int | None = Field(default=None, ge=1, le=20)
+    jpeg_quality: int | None = Field(default=None, ge=30, le=95)
+    max_width: int | None = Field(default=None, ge=480, le=1920)
+    speed_preset: str | None = None
+    require_approval_for_clicks: bool | None = None
+    require_approval_for_shell: bool | None = None
+
+
+class CursorTelemetryBody(BaseModel):
+    x: float | None = None
+    y: float | None = None
+    click_button: str | None = None
+    action_step: str | None = None
+    window_title: str | None = None
+    app_name: str | None = None
 
 
 class NvidiaKeyBody(BaseModel):
@@ -95,7 +153,7 @@ class NvidiaRouteBody(BaseModel):
 
 
 class NvidiaOrchestrateBody(BaseModel):
-    role: str = "chat_control"
+    role: str = "chat"
     messages: list[dict[str, Any]]
     temperature: float = 0.2
     max_tokens: int = 1024
@@ -134,9 +192,10 @@ def _save_nvidia_store(user_dir: Path, cfg: NvidiaConfig) -> None:
 
 
 def create_dontcare_router(data_dir: Path) -> APIRouter:
-    """Create the DON'T CARE independent API router bound to ``data_dir``."""
+    """Create the Don't Care AI independent API router bound to ``data_dir``."""
     router = APIRouter(prefix="/api")
     auth_store = LocalAccountStore(Path(data_dir) / "dontcare_local")
+    streamer = LiveScreenStreamer()
 
     def _extract_token(authorization: str | None, request: Request) -> str | None:
         if authorization and authorization.lower().startswith("bearer "):
@@ -153,11 +212,17 @@ def create_dontcare_router(data_dir: Path) -> APIRouter:
             raise HTTPException(status_code=401, detail="Local authentication required.")
         return user
 
+    def _unlocked_payload(user_data_dir: Path) -> dict[str, Any]:
+        keys = ProviderKeyStore(user_data_dir / "models")
+        oauth = OAuthAccountManager(user_data_dir / "oauth")
+        profiles = ModelProfileStore(user_data_dir / "models")
+        return discover_unlocked_models(keys, oauth.active_providers(), profiles)
+
     # ── Independent Local Account System ────────────────────────────────────
     @router.get("/local-auth/status")
     async def local_auth_status() -> dict[str, Any]:
         return {
-            "app_name": "DON'T CARE",
+            "app_name": "Don't Care AI",
             "local_only": True,
             "sync_enabled": False,
             "email_verification": False,
@@ -241,6 +306,128 @@ def create_dontcare_router(data_dir: Path) -> APIRouter:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         return {"ok": True, "deleted": True}
 
+    # ── Strict API-Key-Gated Model Discovery ────────────────────────────────
+    @router.get("/keys")
+    async def list_provider_keys(
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        keys = ProviderKeyStore(user.data_dir / "models").list_public()
+        return {"keys": keys, "notice": PROVIDER_LIMITS_NOTICE}
+
+    @router.put("/keys/{provider}")
+    async def save_provider_key(
+        provider: str,
+        body: ProviderKeyBody,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        store = ProviderKeyStore(user.data_dir / "models")
+        try:
+            entry = await asyncio.to_thread(store.set_key, provider, body.api_key, body.api_base)
+        except ModelProfileError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"key": entry, "unlocked": _unlocked_payload(user.data_dir)}
+
+    @router.delete("/keys/{provider}")
+    async def delete_provider_key(
+        provider: str,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        store = ProviderKeyStore(user.data_dir / "models")
+        removed = store.remove_key(provider)
+        oauth = OAuthAccountManager(user.data_dir / "oauth")
+        if provider.lower() not in oauth.active_providers():
+            AgentRoleStore(user.data_dir / "agents").clear_provider_assignments(provider)
+        return {"ok": removed, "unlocked": _unlocked_payload(user.data_dir)}
+
+    @router.get("/models/unlocked")
+    async def get_unlocked_models(
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        return _unlocked_payload(user.data_dir)
+
+    # ── Web OAuth / Session Login (ChatGPT, Claude, Gemini) ─────────────────
+    @router.get("/oauth/accounts")
+    async def list_oauth_accounts(
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        mgr = OAuthAccountManager(user.data_dir / "oauth")
+        return {"accounts": mgr.list_status()}
+
+    @router.post("/oauth/{provider}/login")
+    async def start_oauth_login(
+        provider: str,
+        body: OAuthLoginBody,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        mgr = OAuthAccountManager(user.data_dir / "oauth")
+        try:
+            return mgr.start_pkce_login(provider, body.redirect_uri)
+        except OAuthError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @router.post("/oauth/{provider}/callback")
+    async def complete_oauth_callback(
+        provider: str,
+        body: OAuthCallbackBody,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        mgr = OAuthAccountManager(user.data_dir / "oauth")
+        try:
+            account = mgr.complete_callback(
+                provider, code=body.code, state=body.state, account_label=body.account_label
+            )
+        except OAuthError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"account": account, "unlocked": _unlocked_payload(user.data_dir)}
+
+    @router.post("/oauth/{provider}/session")
+    async def connect_oauth_session(
+        provider: str,
+        body: OAuthSessionBody,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        mgr = OAuthAccountManager(user.data_dir / "oauth")
+        try:
+            account = mgr.connect_session_token(
+                provider, session_token=body.session_token, account_label=body.account_label
+            )
+        except OAuthError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"account": account, "unlocked": _unlocked_payload(user.data_dir)}
+
+    @router.post("/oauth/{provider}/disconnect")
+    async def disconnect_oauth_account(
+        provider: str,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        mgr = OAuthAccountManager(user.data_dir / "oauth")
+        try:
+            account = mgr.disconnect(provider)
+        except OAuthError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        keys = ProviderKeyStore(user.data_dir / "models")
+        if provider.lower() not in keys.active_providers():
+            AgentRoleStore(user.data_dir / "agents").clear_provider_assignments(provider)
+        return {"account": account, "unlocked": _unlocked_payload(user.data_dir)}
+
     # ── Model Profiles (Up to 10 per user) ──────────────────────────────────
     @router.get("/models/profiles")
     async def list_model_profiles(
@@ -306,7 +493,7 @@ def create_dontcare_router(data_dir: Path) -> APIRouter:
             raise HTTPException(status_code=404, detail="Model profile not found.")
         return {"ok": True}
 
-    # ── Five Specialized Agent Roles ────────────────────────────────────────
+    # ── Five Specialized Workflow Slots & Intelligent Router ────────────────
     @router.get("/agents/roles")
     async def list_agent_roles(
         request: Request,
@@ -330,6 +517,18 @@ def create_dontcare_router(data_dir: Path) -> APIRouter:
                 raise HTTPException(
                     status_code=400, detail=f"Model profile '{body.model_profile_id}' not found."
                 )
+        if body.assigned_provider and body.assigned_model_id:
+            unlocked = _unlocked_payload(user.data_dir)
+            allowed = any(
+                m["provider"] == body.assigned_provider.lower()
+                and m["model_id"] == body.assigned_model_id
+                for m in unlocked["models"]
+            )
+            if not allowed:
+                raise HTTPException(
+                    status_code=400,
+                    detail="That model is locked. Add a valid API key or connect the account first.",
+                )
         store = AgentRoleStore(user.data_dir / "agents")
         try:
             updated = store.update_role(role_id, body.model_dump(exclude_unset=True))
@@ -346,7 +545,80 @@ def create_dontcare_router(data_dir: Path) -> APIRouter:
         roles = AgentRoleStore(user.data_dir / "agents").reset_defaults()
         return {"roles": [r.to_dict() for r in roles]}
 
-    # ── NVIDIA API Orchestration ────────────────────────────────────────────
+    @router.post("/workflow/plan")
+    async def plan_workflow(
+        body: WorkflowPlanBody,
+        request: Request,
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        user = _require_user(authorization, request)
+        roles = AgentRoleStore(user.data_dir / "agents").list_roles()
+        return WorkflowManager(roles).plan(body.prompt)
+
+    # ── Live Linux Agent Screen & Movement Streaming (WS + SSE) ─────────────
+    @router.get("/screen/config")
+    async def get_screen_config() -> dict[str, Any]:
+        return streamer.config.to_dict()
+
+    @router.put("/screen/config")
+    async def update_screen_config(body: ScreenConfigBody) -> dict[str, Any]:
+        cfg = streamer.update_config(body.model_dump(exclude_unset=True))
+        return cfg.to_dict()
+
+    @router.post("/screen/cursor")
+    async def update_cursor_telemetry(body: CursorTelemetryBody) -> dict[str, Any]:
+        return streamer.record_cursor(**body.model_dump())
+
+    @router.get("/screen/stream")
+    async def sse_screen_stream(request: Request) -> StreamingResponse:
+        async def event_gen():
+            async for ev in streamer.stream_events():
+                if await request.is_disconnected():
+                    break
+                yield format_sse(ev)
+
+        return StreamingResponse(
+            event_gen(),
+            media_type="text/event-stream",
+            headers={
+                "Cache-Control": "no-cache, no-transform",
+                "Connection": "keep-alive",
+                "X-Accel-Buffering": "no",
+            },
+        )
+
+    @router.websocket("/screen/ws")
+    async def ws_screen_stream(ws: WebSocket) -> None:
+        await ws.accept()
+        stop = asyncio.Event()
+        sub_q = streamer.subscribe()
+
+        async def push_frames() -> None:
+            async for ev in streamer.stream_events(stop_event=stop):
+                await ws.send_json(ev)
+
+        async def push_telemetry() -> None:
+            while not stop.is_set():
+                ev = await sub_q.get()
+                await ws.send_json(ev)
+
+        frame_task = asyncio.create_task(push_frames())
+        tel_task = asyncio.create_task(push_telemetry())
+        try:
+            while True:
+                msg = await ws.receive_json()
+                if isinstance(msg, dict) and msg.get("type") == "config":
+                    streamer.update_config(msg)
+        except WebSocketDisconnect:
+            pass
+        finally:
+            stop.set()
+            streamer.unsubscribe(sub_q)
+            frame_task.cancel()
+            tel_task.cancel()
+            await asyncio.gather(frame_task, tel_task, return_exceptions=True)
+
+    # ── NVIDIA API Orchestration (non-blocking worker thread) ───────────────
     @router.get("/nvidia/catalog")
     async def nvidia_catalog() -> dict[str, Any]:
         return {"base_url": NVIDIA_DEFAULT_BASE_URL, "models": NVIDIA_MODEL_CATALOG}
@@ -404,7 +676,8 @@ def create_dontcare_router(data_dir: Path) -> APIRouter:
         cfg = _load_nvidia_store(user.data_dir / "models")
         orch = NvidiaOrchestrator(cfg)
         try:
-            result = orch.chat_completion(
+            result = await asyncio.to_thread(
+                orch.chat_completion,
                 role=body.role,
                 messages=body.messages,
                 temperature=body.temperature,
