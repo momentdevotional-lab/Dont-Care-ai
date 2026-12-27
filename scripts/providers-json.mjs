@@ -36,10 +36,10 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const source = resolve(root, 'nanomuse/llm/providers.json')
+const source = resolve(root, 'dontcare/llm/providers.json')
 const targets = [
   resolve(root, 'harness/dsh-nanomuse/assets/providers.json'),
-  resolve(root, 'android/src/android/app/src/main/assets/nanomuse/providers.json'),
+  resolve(root, 'android/src/android/app/src/main/assets/dontcare/providers.json'),
   resolve(root, 'android/src/ios/NanoMuse/Resources/providers.json'),
   // the relay builds the "ways on" guidance from the same facts (cloud/nanomuse_cloud/providers.py)
   resolve(root, 'cloud/nanomuse_cloud/providers.json'),

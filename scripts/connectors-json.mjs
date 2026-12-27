@@ -15,7 +15,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const source = resolve(root, 'harness/dsh-nanomuse/src/connectors-catalogue.ts')
 const targets = [
-  resolve(root, 'android/src/android/app/src/main/assets/nanomuse/connectors.json'),
+  resolve(root, 'android/src/android/app/src/main/assets/dontcare/connectors.json'),
   resolve(root, 'android/src/ios/NanoMuse/Resources/connectors.json'),
 ]
 

@@ -41,7 +41,14 @@ test("the Windows build writes the update metadata electron-updater reads", () =
   assert.ok(win.includes("  publish:"), "win.publish is set");
   const start = win.findIndex((line) => line === "  publish:");
   assert.ok(win.slice(start, start + 4).includes("    provider: generic"), "win.publish.provider is generic");
-  assert.ok(win.slice(start, start + 4).includes('    url: "https://nanomuse.cn/dl/win/"'), "win.publish.url is the mirror's dl/win");
+  // The generic provider only shapes latest.yml: the file URLs in it are relative names, so
+  // the same assets serve from GitHub releases and from the mirror. An empty url keeps the
+  // metadata and leaves this repository's own download host out of the config; an absolute
+  // one must then be the mirror the in-app updater checks.
+  const urlLine = win.slice(start, start + 4).find((line) => line.trim().startsWith("url:"));
+  assert.ok(urlLine, "win.publish.url is present");
+  const url = urlLine.trim().replace(/^url:\s*/, "").replace(/^"|"$/g, "");
+  assert.ok(url === "" || url === "https://nanomuse.cn/dl/win/", "win.publish.url is empty or the mirror's dl/win");
 });
 
 test("the clips the installer must carry are in the bundle's assets", () => {

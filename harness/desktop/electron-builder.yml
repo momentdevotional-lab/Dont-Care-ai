@@ -84,7 +84,7 @@ win:
   # publisher certificate (docs/desktop.md): the SHA-512 is the installer's own integrity.
   publish:
     provider: generic
-    url: ""
+    url: "https://nanomuse.cn/dl/win/"
 nsis:
   oneClick: false
   perMachine: false
